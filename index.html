@@ -11,64 +11,82 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
---bg:#f5f5f0;--sf:#fff;--sf2:#fafaf7;--bd:#ccc9c0;--bdf:#6b5e4a;
---tx:#1a1816;--ts:#4a4540;--tt:#7a756e;
---ac:#3d6b4f;--acl:#e8f0eb;--ach:#2f5a3f;
---dg:#b5453a;--dgl:#fceeed;--tg:#edeae4;
---ss:0 1px 2px rgba(44,42,37,.06);--sl:0 8px 24px rgba(44,42,37,.12);
---r:8px;--rs:5px;--rl:12px;
+--bg:#f3f1ec;--sf:#fff;--sf2:#f8f7f3;--bd:#dedad1;--bdf:#8a8172;
+--tx:#1d1b18;--ts:#55504a;--tt:#8b857c;
+--ac:#2f6b52;--acl:#e6f0ea;--ach:#245641;
+--m0:#e98a3c;--m1:#3a87c6;--m2:#6b5bb8;--m3:#9a948b;
+--r:10px;--rs:6px;--rl:16px;
+--sh:0 1px 2px rgba(30,25,15,.05),0 4px 16px rgba(30,25,15,.05);--sl:0 12px 32px rgba(30,25,15,.16);
 }
-body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:13px}
-.app{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
-.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.logo{width:36px;height:36px;background:var(--ac);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px}
-.hd h1{font-size:18px;font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--sf);color:var(--tx);font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;transition:all .15s;white-space:nowrap}
-.btn:hover{border-color:var(--bdf);box-shadow:var(--ss)}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:13px;-webkit-font-smoothing:antialiased}
+.app{max-width:980px;margin:0 auto;padding:28px 18px 70px}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.logo{width:42px;height:42px;background:var(--ac);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;box-shadow:0 4px 12px rgba(47,107,82,.3)}
+.hd h1{font-size:20px;font-weight:700;letter-spacing:.02em}
+.hd .sub{font-size:12px;color:var(--tt)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--bd);border-radius:999px;background:var(--sf);color:var(--tx);font-size:12.5px;font-weight:500;font-family:inherit;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:hover{border-color:var(--bdf)}
 .btn-p{background:var(--ac);color:#fff;border-color:var(--ac)}.btn-p:hover{background:var(--ach)}
-.btn-xs{padding:3px 8px;font-size:11px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:14px 16px;box-shadow:var(--ss);margin-bottom:10px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:18px;box-shadow:var(--sh);margin-bottom:14px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.seg{display:inline-flex;border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden;flex-shrink:0}
-.seg button{border:none;background:var(--sf);padding:6px 12px;font-size:12px;cursor:pointer;color:var(--ts);font-family:inherit}
-.seg button+button{border-left:1px solid var(--bd)}
-.seg button.on{background:var(--ac);color:#fff;font-weight:600}
+.seg{display:inline-flex;background:var(--sf2);border:1px solid var(--bd);border-radius:999px;padding:3px;gap:2px;flex-shrink:0;flex-wrap:wrap}
+.seg button{border:none;background:none;padding:6px 14px;font-size:12.5px;cursor:pointer;color:var(--ts);font-family:inherit;border-radius:999px;transition:.15s}
+.seg button:hover:not(:disabled){color:var(--tx)}
+.seg button.on{background:var(--sf);color:var(--tx);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .seg button:disabled{opacity:.4;cursor:not-allowed}
-.priv{font-size:11.5px;color:var(--ts);background:var(--acl);border:1px solid #c0dbc8;border-radius:8px;padding:6px 10px;margin-bottom:10px}
-.mis-multi{margin:0 0 8px;padding:8px 12px;border-radius:8px;background:#eef4fb;border:1px solid #b9cfe8;color:#1f3f66;font-size:12.5px;line-height:1.6}
-.mis-multi kbd{display:inline-block;padding:0 5px;border:1px solid #9fb3cc;border-bottom-width:2px;border-radius:4px;background:#fff;font-size:11px;font-family:inherit}
-.mis-up{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px;border:2px dashed transparent;border-radius:12px}
-.mis-up.on{border-color:var(--ac);background:var(--acl)}
-@media(max-width:760px){.mis-up{grid-template-columns:1fr}}
-.mis-card{display:flex;gap:10px;align-items:flex-start;padding:12px;border:2px dashed var(--bd);border-radius:10px;background:var(--bg);cursor:pointer;transition:.15s}
+.priv{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ach);background:var(--acl);border-radius:var(--r);padding:9px 12px;margin-bottom:14px}
+.drop-hint{font-size:12px;color:var(--ts);margin-bottom:10px}
+.drop-hint kbd{display:inline-block;padding:0 5px;border:1px solid var(--bd);border-bottom-width:2px;border-radius:4px;background:#fff;font-size:11px;font-family:inherit}
+.mis-up{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-radius:14px;transition:.15s;outline:2px dashed transparent;outline-offset:4px}
+.mis-up.on{outline-color:var(--ac);background:var(--acl)}
+@media(max-width:700px){.mis-up{grid-template-columns:1fr}}
+.mis-card{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1.5px dashed var(--bd);border-radius:12px;background:var(--sf2);cursor:pointer;transition:.15s}
 .mis-card:hover{border-color:var(--ac);background:var(--acl)}
-.mis-card .mc-n{flex:0 0 30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ts)}
-.mis-card .mc-h{font-weight:700;font-size:14px}.mis-card .mc-d{font-size:11px;color:var(--ts);margin-top:2px}.mis-card .mc-s{font-size:12px;margin-top:6px;color:var(--tt)}
-.mis-card.done{border-style:solid;border-color:#7cc58a;background:#f2fbf3}.mis-card.done .mc-n{background:#2e7d42;border-color:#2e7d42;color:#fff}.mis-card.done .mc-s{color:#1e6b2e}
-.slot-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.mis-card .mc-n{flex:0 0 32px;height:32px;border-radius:50%;background:#fff;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ts)}
+.mis-card .mc-h{font-weight:700;font-size:14px}.mis-card .mc-d{font-size:11.5px;color:var(--tt);margin-top:2px}.mis-card .mc-s{font-size:12px;margin-top:8px;color:var(--tt)}
+.mis-card .mc-s a{color:var(--tt)}
+.mis-card.done{border-style:solid;border-color:#9fcdb0;background:#f1f8f3}.mis-card.done .mc-n{background:var(--ac);border-color:var(--ac);color:#fff}.mis-card.done .mc-s{color:var(--ach)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 10px}
+.slot-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .hear-sub{font-size:12px;color:var(--ts)}
-.fi{padding:3px 6px;border:1px solid var(--bd);border-radius:var(--rs);font-size:12px;font-family:inherit;color:var(--tx);outline:none}
-.tw{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);overflow:auto;box-shadow:var(--ss)}
-.prg-tb{border-collapse:collapse;font-size:12px;width:100%}
-.prg-tb th,.prg-tb td{border:1px solid var(--bd);padding:6px 8px;text-align:center}
-.prg-tb th{background:var(--sf2);font-weight:600;position:sticky;top:0;white-space:nowrap}
-.prg-tb td.nm{text-align:left;font-weight:500;white-space:nowrap}
-.prg-tb td.mono{font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap}
-.slot-hd td{background:var(--sf2)!important;text-align:left!important;font-weight:700;font-size:12px;padding:6px 10px!important;border-top:2px solid var(--ac)!important}
-.mis-row.asked td{background:#f4f4f2;color:var(--tt)}.mis-row.asked .nm{text-decoration:line-through;text-decoration-color:#b0b0b0}
-.ask-cb{width:18px;height:18px;cursor:pointer;accent-color:#2e7d42}
-.stop-b{display:inline-flex;padding:1px 5px;background:#ffc7ce;border:1px solid #c00000;border-radius:6px;font-size:9px;font-weight:700;color:#c00000;margin-left:4px}
-#misNote{font-size:12px;color:var(--ts);margin:0 0 6px}
+.fi{padding:4px 8px;border:1px solid var(--bd);border-radius:var(--rs);font-size:12px;font-family:inherit;color:var(--tx);outline:none;background:#fff}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stat{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;min-width:120px;box-shadow:var(--sh)}
+.stat .k{font-size:11px;color:var(--tt)}.stat .v{font-size:20px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.stat .v small{font-size:12px;color:var(--tt);font-weight:500}
+.prog{height:6px;background:var(--sf2);border-radius:3px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--ac);transition:width .3s}
+#misNote{font-size:12px;color:var(--ts);margin:0 0 10px}
+.grp{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);box-shadow:var(--sh);margin-bottom:14px;overflow:hidden}
+.grp-hd{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--bd);font-weight:700;font-size:13.5px}
+.grp-hd .dot{width:10px;height:10px;border-radius:50%}
+.grp-hd .cnt{margin-left:auto;font-size:12px;color:var(--tt);font-weight:500}
+.lst{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.lst td{overflow-wrap:anywhere}
+.lst th{font-size:11px;color:var(--tt);font-weight:600;text-align:left;padding:8px 12px;background:var(--sf2);border-bottom:1px solid var(--bd);white-space:nowrap}
+.lst td{padding:10px 12px;border-bottom:1px solid #eeebe4;vertical-align:middle}
+.lst tr:last-child td{border-bottom:none}
+.lst td.c{width:44px;text-align:center}
+.lst td.mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ts)}
+.lst td.nm{font-weight:600}
+.lst td.crs{color:var(--ts);font-size:12.5px}
+.mis-row{transition:background .1s;cursor:pointer}.mis-row:hover td{background:#faf9f5}
+.mis-row.asked td{background:#f6f5f1;color:var(--tt)}.mis-row.asked .nm{text-decoration:line-through;text-decoration-color:#b9b3a8;color:var(--tt)}
+.ask-cb{width:20px;height:20px;cursor:pointer;accent-color:var(--ac)}
+.stop-b{display:inline-flex;padding:1px 7px;background:#fdeceb;border:1px solid #e3a49e;border-radius:999px;font-size:10px;font-weight:700;color:#b5453a;margin-left:6px;vertical-align:middle}
+.span-b{display:inline-flex;padding:0 6px;background:var(--sf2);border:1px solid var(--bd);border-radius:999px;font-size:10px;color:var(--ts);margin-left:4px}
+.empty{padding:48px 20px;text-align:center;color:var(--tt);background:var(--sf);border:1px dashed var(--bd);border-radius:var(--rl)}
+.empty b{display:block;font-size:15px;color:var(--ts);margin-bottom:4px}
 /* Modal */
-.mo{position:fixed;inset:0;background:rgba(44,42,37,.4);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.mo{position:fixed;inset:0;background:rgba(30,25,15,.42);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
 .mbox{background:var(--sf);border-radius:var(--rl);padding:22px;max-width:520px;width:100%;box-shadow:var(--sl);max-height:90vh;overflow-y:auto}
-.mbox h3{font-size:15px;font-weight:600}
-.help p,.help li{font-size:12.5px;color:var(--ts);line-height:1.8}
+.mbox h3{font-size:16px;font-weight:700}
+.help p,.help li{font-size:12.5px;color:var(--ts);line-height:1.85}
 .help ol{padding-left:1.4em;margin:6px 0}
-.help h4{font-size:13.5px;margin:14px 0 4px;color:var(--tx)}
+.help h4{font-size:13.5px;margin:16px 0 4px;color:var(--tx)}
 /* Toast */
-.toast{position:fixed;bottom:20px;right:20px;background:var(--tx);color:#fff;padding:12px 20px;border-radius:var(--r);font-size:12px;font-weight:500;box-shadow:var(--sl);z-index:200;max-width:420px;line-height:1.5}
-.toast .t-sub{font-weight:400;opacity:.85;font-size:11px;margin-top:2px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--tx);color:#fff;padding:12px 20px;border-radius:12px;font-size:12.5px;font-weight:500;box-shadow:var(--sl);z-index:200;max-width:92vw;line-height:1.5}
+.toast .t-sub{font-weight:400;opacity:.85;font-size:11.5px;margin-top:2px}
 /* Print */
 .ppage{background:#fff;color:#111;box-sizing:border-box;padding:8mm;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.25);flex-shrink:0;font-family:'Noto Sans JP',sans-serif}
 .pp-body{font-size:11px;line-height:1.35}
@@ -90,34 +108,37 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);
   #printRoot .ppage{box-shadow:none;margin:0;padding:0!important;width:auto!important;height:auto!important;break-after:page;overflow:visible}
   #printRoot .ppage:last-child{break-after:auto}
 }
-@media(max-width:640px){.app{padding:12px 8px 40px}}
+@media(max-width:640px){.app{padding:16px 10px 50px}.lst td,.lst th{padding:8px 6px}.lst{table-layout:auto}}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="hd">
-    <div class="logo">未</div><h1>次講座未設定チェック</h1>
+    <div class="logo">未</div>
+    <div><h1>次講座未設定チェック</h1><div class="sub">その日に来る、次講座が未設定の受講生を時間帯ごとに</div></div>
     <span style="flex:1"></span>
     <button class="btn" onclick="document.getElementById('helpMo').style.display='flex'">❓ 使い方</button>
   </div>
-  <div class="priv">🔒 読み込んだファイルは、このブラウザの中だけで読み取ります。インターネットには送信せず、保存もしません（ページを開き直すと消えます）。</div>
+  <div class="priv">🔒 <span>ファイルはこのブラウザの中だけで読み取ります。送信も保存もしないので、ページを閉じる・開き直すと、読み込んだ内容と「聞いた」チェックは消えます。</span></div>
 
   <div class="card">
-    <div style="font-size:13px;font-weight:700;margin-bottom:4px">その日に来る、次講座が未設定の受講生</div>
-    <div style="font-size:12px;color:var(--ts);margin-bottom:10px">教室システムの「次講座未設定者一覧」（.xlsx）と、その日の予約一覧（「教室予約一覧表」か「受講生予約一覧」のどちらでも）を読み込むと、その日に来る人だけに絞れます。</div>
-    <div class="mis-multi">📂 <b>2つのファイルは同時にアップロードできます</b>　— どちらかの枠を押して、<kbd>Ctrl</kbd> を押しながら2つとも選ぶか、2つまとめて下の枠にドラッグしてください（どちらのファイルかは自動で振り分けます）</div>
+    <div class="drop-hint">📂 2つのファイルを <kbd>Ctrl</kbd> を押しながらまとめて選ぶか、下の枠にまとめてドラッグしてください。どちらのファイルかは自動で振り分けます。</div>
     <div class="mis-up" ondragover="event.preventDefault();this.classList.add('on')" ondragleave="if(!this.contains(event.relatedTarget))this.classList.remove('on')" ondrop="event.preventDefault();this.classList.remove('on');loadMisFiles({target:{files:event.dataTransfer.files}})">
       <div class="mis-card" id="misCard1" onclick="document.getElementById('misFile').click()" title="クリックでファイルを選ぶ">
-        <div class="mc-n">①</div>
-        <div><div class="mc-h">🗒 次講座未設定者一覧</div><div class="mc-d">教室システムから出した「次講座未設定者一覧」</div><div class="mc-s" id="misFname"></div></div>
+        <div class="mc-n">1</div>
+        <div><div class="mc-h">次講座未設定者一覧</div><div class="mc-d">教室システムから出した .xlsx</div><div class="mc-s" id="misFname"></div></div>
       </div>
       <div class="mis-card" id="misCard2" onclick="document.getElementById('misFile').click()" title="クリックでファイルを選ぶ">
-        <div class="mc-n">②</div>
-        <div><div class="mc-h">📅 その日の予約一覧</div><div class="mc-d">「教室予約一覧表」か「受講生予約一覧」（どちらでも）</div><div class="mc-s" id="misResvName"></div></div>
+        <div class="mc-n">2</div>
+        <div><div class="mc-h">その日の予約一覧</div><div class="mc-d">「教室予約一覧表」か「受講生予約一覧」</div><div class="mc-s" id="misResvName"></div></div>
       </div>
     </div>
     <input type="file" id="misFile" accept=".xlsx,.xlsm,.xls" multiple hidden onchange="loadMisFiles(event)">
-    <div class="toolbar" style="margin-top:10px">
+  </div>
+
+  <div id="resultArea" style="display:none">
+    <div class="stats" id="stats"></div>
+    <div class="ctl">
       <div class="seg" id="misModeSeg"></div>
       <span style="flex:1"></span>
       <button class="btn" onclick="openMisPrint()" title="A4・1枚に収まるように文字の大きさを合わせます">🖨 印刷</button>
@@ -125,11 +146,11 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);
     </div>
     <div id="misSlotBar" class="slot-bar" style="display:none">
       <div class="seg" id="misSlotSeg"></div>
-      <span class="hear-sub">区切り <input type="time" id="cut1" class="fi" style="width:96px" onchange="setCuts()"> ／ <input type="time" id="cut2" class="fi" style="width:96px" onchange="setCuts()"></span>
+      <span class="hear-sub">区切り <input type="time" id="cut1" class="fi" style="width:100px" onchange="setCuts()"> ／ <input type="time" id="cut2" class="fi" style="width:100px" onchange="setCuts()"></span>
     </div>
+    <div id="misNote"></div>
   </div>
-  <div id="misNote"></div>
-  <div class="tw"><div id="misTable"></div></div>
+  <div id="misTable"></div>
 </div>
 
 <!-- 使い方 -->
@@ -145,7 +166,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);
     <h4>2. 一覧を見る</h4>
     <p>予約一覧に載っている人だけが、朝（〜13:00）・昼（13:00〜17:00）・晩（17:00〜）に分かれて出ます。予約が2つの時間帯にまたがる人は両方に出ます。区切りの時刻は変えられます。「全員」を押すと、次講座未設定者一覧の全員が出ます。</p>
     <h4>3. 聞いたらチェック</h4>
-    <p>聞き終わった人は、行の左の「聞いた」にチェックを入れます。行が薄くなり、上に「聞いた ○ / ○名」と出ます。チェックはその日ごとに<b>このパソコンのこのブラウザ</b>が覚えているので、ページを開き直して同じ日のファイルを読み込めば残っています（最後にさわってから2週間で消えます）。</p>
+    <p>聞き終わった人は、行の左の「聞いた」にチェックを入れます（行のどこを押しても切り替わります）。行が薄くなり、上に「聞いた ○ / ○名」と出ます。<br>チェックは<b>どこにも保存しません</b>。ページを閉じたり開き直したりすると消えるので、途中で記録を残したいときは「🖨 印刷」か「⬇ Excelに出力」を使ってください（チェックが入った状態で出ます）。チェックがあるままページを閉じようとすると、確認が出ます。</p>
     <h4>4. 印刷・Excel</h4>
     <p>「🖨 印刷」では「時間帯ごと（朝・昼・晩で1枚ずつ）」か「1枚にまとめる」、縦・横を選べます。A4 1枚に収まるように文字の大きさを自動で合わせます。色が出ないときは、印刷画面の「詳細設定」で「背景のグラフィック」をオンにしてください。「⬇ Excelに出力」で一覧をExcelに保存できます。</p>
     <h4>使えるブラウザ</h4>
@@ -517,19 +538,18 @@ function setCuts(){
   renderMis();
 }
 
-// ── 「聞いた」のチェック：その日ごとに、このパソコンのブラウザに覚えておく ──
-function misAskDay(){return resvDateVal||todayStr()}
+// ── 「聞いた」のチェック：ページを開いている間だけ覚える（ブラウザにも保存しない） ──
+const _asked=new Set();
+// 昔の版がブラウザに残したチェックがあれば消しておく
+try{Object.keys(localStorage).filter(x=>x.startsWith('jkzm_asked_')||x.startsWith('jkz_asked_')).forEach(x=>localStorage.removeItem(x))}catch(e){}
 function misAskKey(r){return (r.id?idKey(r.id):'')+'|'+normName(r.name)}
-function misAskGet(){try{const v=JSON.parse(localStorage.getItem('jkzm_asked_'+misAskDay())||'null');return new Set(Array.isArray(v)?v:(v&&v.k)||[])}catch(e){return new Set()}}
-function misAskSet(r,on){
-  const s=misAskGet(),k=misAskKey(r);on?s.add(k):s.delete(k);
-  try{localStorage.setItem('jkzm_asked_'+misAskDay(),JSON.stringify({t:Date.now(),k:[...s]}));
-    // 最後にさわってから2週間たったチェックは消す
-    const lim=Date.now()-14*86400000;
-    Object.keys(localStorage).filter(x=>x.startsWith('jkzm_asked_')).forEach(x=>{try{const v=JSON.parse(localStorage.getItem(x));if(!v||!v.t||v.t<lim)localStorage.removeItem(x)}catch(e){localStorage.removeItem(x)}})}catch(e){}
-}
+function misAskGet(){return _asked}
+function misAskSet(r,on){const k=misAskKey(r);on?_asked.add(k):_asked.delete(k)}
 let _misShown=[];
 function toggleAsk(i,cb){const r=_misShown[i];if(!r)return;misAskSet(r,cb.checked);renderMis()}
+function toggleAskRow(i,ev){if(ev.target.closest('input'))return;const r=_misShown[i];if(!r)return;misAskSet(r,!_asked.has(misAskKey(r)));renderMis()}
+// ページを閉じる前に、チェックが消えることを確認する
+window.addEventListener('beforeunload',e=>{if(misRows&&_asked.size){e.preventDefault();e.returnValue=''}});
 function setMisMode(v){misMode=v;misSlot='all';renderMis()}
 function setMisSlot(v){misSlot=v;renderMis()}
 
@@ -544,7 +564,8 @@ function renderMis(){
   document.getElementById('misModeSeg').innerHTML=btn('resv','予約一覧に載っている人',!resvRowsAll)+btn('all','全員');
   const sv=(id,v)=>{const x=document.getElementById(id);if(x&&document.activeElement!==x)x.value=v};
   sv('cut1',setv.cut1);sv('cut2',setv.cut2);
-  if(!misRows){el.innerHTML='<div style="padding:28px;text-align:center;color:var(--tt)">次講座未設定者一覧を読み込んでください（予約一覧と一緒に選べます）</div>';document.getElementById('misSlotBar').style.display='none';document.getElementById('misNote').textContent='';return}
+  document.getElementById('resultArea').style.display=misRows?'':'none';
+  if(!misRows){el.innerHTML='<div class="empty"><b>まず、ファイルを読み込んでください</b>次講座未設定者一覧（と、その日の予約一覧）を上の枠に入れると、ここに一覧が出ます</div>';return}
   const all=misList();
   const bar=document.getElementById('misSlotBar');const useSlot=mode==='resv';bar.style.display=useSlot?'':'none';
   let rows=all,rowSlot=null;
@@ -556,19 +577,35 @@ function renderMis(){
     else{const ex=[];rowSlot=[];[0,1,2,3].forEach(k=>all.forEach(r=>{if(inSlot(r.rv,k)){ex.push(r);rowSlot.push(k)}}));rows=ex}
   }
   const asked=misAskGet();
-  document.getElementById('misNote').innerHTML=(mode==='resv'?E(dateLabel())+' の予約者のうち、次講座が未設定の人':'次講座未設定者の全員'+(resvRowsAll?'':'（予約一覧も読み込むと、その日に来る人だけに絞れます）'))+'：<b>'+all.length+'名</b>'+(all.length?'　／　聞いた <b>'+all.filter(r=>asked.has(misAskKey(r))).length+'</b> / '+all.length+'名':'');
-  if(!rows.length){el.innerHTML='<div style="padding:28px;text-align:center;color:var(--tt)">'+(mode==='resv'?'予約一覧に載っている人の中に、次講座未設定の人はいません':'該当する人がいません')+'</div>';return}
+  const nAsk=all.filter(r=>asked.has(misAskKey(r))).length;
+  const stat=(k,v)=>'<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';
+  document.getElementById('stats').innerHTML=
+    stat(mode==='resv'?E(dateLabel())+' に来る未設定者':'次講座未設定者（全員）',all.length+'<small> 名</small>')+
+    (mode==='resv'?[0,1,2].map(i=>stat(SLOT_NAMES[i],all.filter(r=>inSlot(r.rv,i)).length+'<small> 名</small>')).join(''):'')+
+    '<div class="stat" style="flex:1;min-width:180px"><div class="k">聞いた</div><div class="v">'+nAsk+'<small> / '+all.length+' 名</small></div><div class="prog"><i style="width:'+(all.length?Math.round(nAsk/all.length*100):0)+'%"></i></div></div>';
+  document.getElementById('misNote').innerHTML=mode==='resv'?'':(resvRowsAll?'次講座未設定者一覧の全員を表示しています':'予約一覧も読み込むと、その日に来る人だけに絞って、朝・昼・晩に分けられます');
+  if(!rows.length){el.innerHTML='<div class="empty"><b>'+(mode==='resv'?'該当する人はいません':'該当する人がいません')+'</b>'+(mode==='resv'?'予約一覧に載っている人の中に、次講座未設定の人はいません':'')+'</div>';return}
   _misShown=rows;
-  el.innerHTML='<table class="prg-tb"><thead><tr><th title="聞いたらチェック（その日ごとに、このパソコンに覚えます）">聞いた</th>'+(mode==='resv'?'<th>予約</th>':'')+'<th>ID</th><th style="text-align:left">名前</th><th style="text-align:left">受講中講座（教室システム）</th></tr></thead><tbody>'+
-    rows.map((r,ri)=>{
-      const sl=rowSlot?rowSlot[ri]:null;
-      const hd=(rowSlot&&(ri===0||rowSlot[ri-1]!==sl))?'<tr class="slot-hd"><td colspan="5">'+E(slotTitle(sl))+'　'+rowSlot.filter(x=>x===sl).length+'名</td></tr>':'';
-      const t1=mode==='resv'?'<td class="mono">'+E(resvTimeTxt(r.rv))+'</td>':'';
-      const st=r.status&&r.status!=='通常'?' <span class="stop-b">'+E(r.status)+'</span>':'';
-      const ak=asked.has(misAskKey(r));
-      return hd+'<tr class="mis-row'+(ak?' asked':'')+'"><td><input type="checkbox" class="ask-cb"'+(ak?' checked':'')+' onchange="toggleAsk('+ri+',this)" title="聞いたらチェック"></td>'+t1+'<td class="mono">'+E(r.id)+'</td><td class="nm">'+E(r.name)+st+'</td>'+
-        '<td style="text-align:left;white-space:normal">'+(r.course?E(r.course):'<span style="color:var(--tt)">—</span>')+'</td></tr>';
-    }).join('')+'</tbody></table>';
+  const SLOT_COL=['var(--m0)','var(--m1)','var(--m2)','var(--m3)'];
+  const head='<tr><th style="text-align:center;width:64px">聞いた</th>'+(mode==='resv'?'<th style="width:170px">予約</th>':'')+'<th style="width:80px">ID</th><th style="width:190px">名前</th><th>受講中講座（教室システム）</th></tr>';
+  const rowH=(r,ri)=>{
+    const st=r.status&&r.status!=='通常'?'<span class="stop-b">'+E(r.status)+'</span>':'';
+    const ak=asked.has(misAskKey(r));
+    const multi=r.rv&&slotsOf(r.rv).length>1?'<span class="span-b">'+slotsOf(r.rv).map(k=>SLOT_NAMES[k]).join('・')+'</span>':'';
+    const tm=mode==='resv'?'<td class="mono">'+E(r.rv&&r.rv.start?r.rv.start+(r.rv.end?'〜'+r.rv.end:''):'')+(r.rv&&r.rv.more&&r.rv.more.length?'<br>＋'+E(r.rv.more.join('・')):'')+multi+'</td>':'';
+    return '<tr class="mis-row'+(ak?' asked':'')+'" onclick="toggleAskRow('+ri+',event)" title="行を押しても「聞いた」を切り替えられます"><td class="c"><input type="checkbox" class="ask-cb"'+(ak?' checked':'')+' onchange="toggleAsk('+ri+',this)"></td>'+tm+'<td class="mono">'+E(r.id)+'</td><td class="nm">'+E(r.name)+st+'</td>'+
+      '<td class="crs">'+(r.course?E(r.course):'<span style="color:var(--tt)">—</span>')+'</td></tr>';
+  };
+  if(!rowSlot){
+    const ttl=mode==='resv'?slotTitle(misSlot):'次講座未設定者 全員';const col=mode==='resv'?SLOT_COL[misSlot]:'var(--ac)';
+    el.innerHTML='<div class="grp"><div class="grp-hd"><span class="dot" style="background:'+col+'"></span>'+E(ttl)+'<span class="cnt">'+rows.length+'名</span></div><table class="lst"><thead>'+head+'</thead><tbody>'+rows.map(rowH).join('')+'</tbody></table></div>';
+    return;
+  }
+  let html='';
+  [0,1,2,3].forEach(k=>{const idx=rows.map((r,i)=>rowSlot[i]===k?i:-1).filter(i=>i>=0);if(!idx.length)return;
+    const done=idx.filter(i=>asked.has(misAskKey(rows[i]))).length;
+    html+='<div class="grp"><div class="grp-hd"><span class="dot" style="background:'+SLOT_COL[k]+'"></span>'+E(slotTitle(k))+'<span class="cnt">聞いた '+done+' / '+idx.length+'名</span></div><table class="lst"><thead>'+head+'</thead><tbody>'+idx.map(i=>rowH(rows[i],i)).join('')+'</tbody></table></div>'});
+  el.innerHTML=html;
 }
 
 // ═══════════════════════
