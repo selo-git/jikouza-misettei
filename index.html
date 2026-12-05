@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>次講座未設定チェック</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233d6b4f'/%3E%3Ctext x='50' y='72' font-size='60' text-anchor='middle'%3E%F0%9F%97%92%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#f5f5f0;--sf:#fff;--sf2:#fafaf7;--bd:#ccc9c0;--bdf:#6b5e4a;
+--tx:#1a1816;--ts:#4a4540;--tt:#7a756e;
+--ac:#3d6b4f;--acl:#e8f0eb;--ach:#2f5a3f;
+--dg:#b5453a;--dgl:#fceeed;--tg:#edeae4;
+--ss:0 1px 2px rgba(44,42,37,.06);--sl:0 8px 24px rgba(44,42,37,.12);
+--r:8px;--rs:5px;--rl:12px;
+}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:13px}
+.app{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.logo{width:36px;height:36px;background:var(--ac);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px}
+.hd h1{font-size:18px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--sf);color:var(--tx);font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:hover{border-color:var(--bdf);box-shadow:var(--ss)}
+.btn-p{background:var(--ac);color:#fff;border-color:var(--ac)}.btn-p:hover{background:var(--ach)}
+.btn-xs{padding:3px 8px;font-size:11px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:14px 16px;box-shadow:var(--ss);margin-bottom:10px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden;flex-shrink:0}
+.seg button{border:none;background:var(--sf);padding:6px 12px;font-size:12px;cursor:pointer;color:var(--ts);font-family:inherit}
+.seg button+button{border-left:1px solid var(--bd)}
+.seg button.on{background:var(--ac);color:#fff;font-weight:600}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.priv{font-size:11.5px;color:var(--ts);background:var(--acl);border:1px solid #c0dbc8;border-radius:8px;padding:6px 10px;margin-bottom:10px}
+.mis-multi{margin:0 0 8px;padding:8px 12px;border-radius:8px;background:#eef4fb;border:1px solid #b9cfe8;color:#1f3f66;font-size:12.5px;line-height:1.6}
+.mis-multi kbd{display:inline-block;padding:0 5px;border:1px solid #9fb3cc;border-bottom-width:2px;border-radius:4px;background:#fff;font-size:11px;font-family:inherit}
+.mis-up{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px;border:2px dashed transparent;border-radius:12px}
+.mis-up.on{border-color:var(--ac);background:var(--acl)}
+@media(max-width:760px){.mis-up{grid-template-columns:1fr}}
+.mis-card{display:flex;gap:10px;align-items:flex-start;padding:12px;border:2px dashed var(--bd);border-radius:10px;background:var(--bg);cursor:pointer;transition:.15s}
+.mis-card:hover{border-color:var(--ac);background:var(--acl)}
+.mis-card .mc-n{flex:0 0 30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ts)}
+.mis-card .mc-h{font-weight:700;font-size:14px}.mis-card .mc-d{font-size:11px;color:var(--ts);margin-top:2px}.mis-card .mc-s{font-size:12px;margin-top:6px;color:var(--tt)}
+.mis-card.done{border-style:solid;border-color:#7cc58a;background:#f2fbf3}.mis-card.done .mc-n{background:#2e7d42;border-color:#2e7d42;color:#fff}.mis-card.done .mc-s{color:#1e6b2e}
+.slot-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.hear-sub{font-size:12px;color:var(--ts)}
+.fi{padding:3px 6px;border:1px solid var(--bd);border-radius:var(--rs);font-size:12px;font-family:inherit;color:var(--tx);outline:none}
+.tw{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);overflow:auto;box-shadow:var(--ss)}
+.prg-tb{border-collapse:collapse;font-size:12px;width:100%}
+.prg-tb th,.prg-tb td{border:1px solid var(--bd);padding:6px 8px;text-align:center}
+.prg-tb th{background:var(--sf2);font-weight:600;position:sticky;top:0;white-space:nowrap}
+.prg-tb td.nm{text-align:left;font-weight:500;white-space:nowrap}
+.prg-tb td.mono{font-family:'JetBrains Mono',monospace;font-size:11px;white-space:nowrap}
+.slot-hd td{background:var(--sf2)!important;text-align:left!important;font-weight:700;font-size:12px;padding:6px 10px!important;border-top:2px solid var(--ac)!important}
+.mis-row.asked td{background:#f4f4f2;color:var(--tt)}.mis-row.asked .nm{text-decoration:line-through;text-decoration-color:#b0b0b0}
+.ask-cb{width:18px;height:18px;cursor:pointer;accent-color:#2e7d42}
+.stop-b{display:inline-flex;padding:1px 5px;background:#ffc7ce;border:1px solid #c00000;border-radius:6px;font-size:9px;font-weight:700;color:#c00000;margin-left:4px}
+#misNote{font-size:12px;color:var(--ts);margin:0 0 6px}
+/* Modal */
+.mo{position:fixed;inset:0;background:rgba(44,42,37,.4);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.mbox{background:var(--sf);border-radius:var(--rl);padding:22px;max-width:520px;width:100%;box-shadow:var(--sl);max-height:90vh;overflow-y:auto}
+.mbox h3{font-size:15px;font-weight:600}
+.help p,.help li{font-size:12.5px;color:var(--ts);line-height:1.8}
+.help ol{padding-left:1.4em;margin:6px 0}
+.help h4{font-size:13.5px;margin:14px 0 4px;color:var(--tx)}
+/* Toast */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--tx);color:#fff;padding:12px 20px;border-radius:var(--r);font-size:12px;font-weight:500;box-shadow:var(--sl);z-index:200;max-width:420px;line-height:1.5}
+.toast .t-sub{font-weight:400;opacity:.85;font-size:11px;margin-top:2px}
+/* Print */
+.ppage{background:#fff;color:#111;box-sizing:border-box;padding:8mm;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.25);flex-shrink:0;font-family:'Noto Sans JP',sans-serif}
+.pp-body{font-size:11px;line-height:1.35}
+.pp-title{font-size:1.45em;font-weight:700;border-bottom:2px solid #333;padding-bottom:.25em;margin-bottom:.3em}
+.pp-cond{font-size:.85em;color:#444;margin-bottom:.5em}
+.pp-tb{width:100%;border-collapse:collapse}
+.pp-tb th{background:#e8e8e8;font-weight:700;border:1px solid #777;padding:.25em .35em;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pp-tb td{border:1px solid #999;padding:.3em .35em;vertical-align:top}
+.pp-tb tbody tr:nth-child(even) td{background:#f3f3f3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pp-tb .pt,.pp-tb .pn,.pp-tb .pc{white-space:nowrap}.pp-tb .pc{text-align:center}
+.pp-tb td.pf{font-size:.92em}
+.pp-tb tr{break-inside:avoid}
+.pp-tb tr.p-slot td{background:#e8eef5;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot{display:none}
+@media print{
+  body>*:not(#printRoot){display:none!important}
+  html,body{background:#fff!important}
+  #printRoot{display:block!important}
+  #printRoot .ppage{box-shadow:none;margin:0;padding:0!important;width:auto!important;height:auto!important;break-after:page;overflow:visible}
+  #printRoot .ppage:last-child{break-after:auto}
+}
+@media(max-width:640px){.app{padding:12px 8px 40px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hd">
+    <div class="logo">未</div><h1>次講座未設定チェック</h1>
+    <span style="flex:1"></span>
+    <button class="btn" onclick="document.getElementById('helpMo').style.display='flex'">❓ 使い方</button>
+  </div>
+  <div class="priv">🔒 読み込んだファイルは、このブラウザの中だけで読み取ります。インターネットには送信せず、保存もしません（ページを開き直すと消えます）。</div>
+
+  <div class="card">
+    <div style="font-size:13px;font-weight:700;margin-bottom:4px">その日に来る、次講座が未設定の受講生</div>
+    <div style="font-size:12px;color:var(--ts);margin-bottom:10px">教室システムの「次講座未設定者一覧」（.xlsx）と、その日の予約一覧（「教室予約一覧表」か「受講生予約一覧」のどちらでも）を読み込むと、その日に来る人だけに絞れます。</div>
+    <div class="mis-multi">📂 <b>2つのファイルは同時にアップロードできます</b>　— どちらかの枠を押して、<kbd>Ctrl</kbd> を押しながら2つとも選ぶか、2つまとめて下の枠にドラッグしてください（どちらのファイルかは自動で振り分けます）</div>
+    <div class="mis-up" ondragover="event.preventDefault();this.classList.add('on')" ondragleave="if(!this.contains(event.relatedTarget))this.classList.remove('on')" ondrop="event.preventDefault();this.classList.remove('on');loadMisFiles({target:{files:event.dataTransfer.files}})">
+      <div class="mis-card" id="misCard1" onclick="document.getElementById('misFile').click()" title="クリックでファイルを選ぶ">
+        <div class="mc-n">①</div>
+        <div><div class="mc-h">🗒 次講座未設定者一覧</div><div class="mc-d">教室システムから出した「次講座未設定者一覧」</div><div class="mc-s" id="misFname"></div></div>
+      </div>
+      <div class="mis-card" id="misCard2" onclick="document.getElementById('misFile').click()" title="クリックでファイルを選ぶ">
+        <div class="mc-n">②</div>
+        <div><div class="mc-h">📅 その日の予約一覧</div><div class="mc-d">「教室予約一覧表」か「受講生予約一覧」（どちらでも）</div><div class="mc-s" id="misResvName"></div></div>
+      </div>
+    </div>
+    <input type="file" id="misFile" accept=".xlsx,.xlsm,.xls" multiple hidden onchange="loadMisFiles(event)">
+    <div class="toolbar" style="margin-top:10px">
+      <div class="seg" id="misModeSeg"></div>
+      <span style="flex:1"></span>
+      <button class="btn" onclick="openMisPrint()" title="A4・1枚に収まるように文字の大きさを合わせます">🖨 印刷</button>
+      <button class="btn btn-p" onclick="exportMis()">⬇ Excelに出力</button>
+    </div>
+    <div id="misSlotBar" class="slot-bar" style="display:none">
+      <div class="seg" id="misSlotSeg"></div>
+      <span class="hear-sub">区切り <input type="time" id="cut1" class="fi" style="width:96px" onchange="setCuts()"> ／ <input type="time" id="cut2" class="fi" style="width:96px" onchange="setCuts()"></span>
+    </div>
+  </div>
+  <div id="misNote"></div>
+  <div class="tw"><div id="misTable"></div></div>
+</div>
+
+<!-- 使い方 -->
+<div class="mo" id="helpMo" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mbox help" style="max-width:640px" onclick="event.stopPropagation()">
+    <div style="display:flex;align-items:center;margin-bottom:8px"><h3>❓ 使い方</h3><span style="flex:1"></span><button class="btn" onclick="document.getElementById('helpMo').style.display='none'">✕ 閉じる</button></div>
+    <h4>1. ファイルを読み込む</h4>
+    <ol>
+      <li>教室システムから <b>次講座未設定者一覧</b>（.xlsx）と、その日の <b>教室予約一覧表</b> か <b>受講生予約一覧</b>（.xlsx）を出しておきます。</li>
+      <li>①か②の枠を押して、<b>Ctrl</b> を押しながら2つとも選びます（2つまとめて枠にドラッグしてもOK）。どちらのファイルかは自動で振り分け、読み込めた枠は緑色になります。</li>
+      <li>読み込んだファイルは保存されません。ページを開き直したら、もう一度読み込みます。</li>
+    </ol>
+    <h4>2. 一覧を見る</h4>
+    <p>予約一覧に載っている人だけが、朝（〜13:00）・昼（13:00〜17:00）・晩（17:00〜）に分かれて出ます。予約が2つの時間帯にまたがる人は両方に出ます。区切りの時刻は変えられます。「全員」を押すと、次講座未設定者一覧の全員が出ます。</p>
+    <h4>3. 聞いたらチェック</h4>
+    <p>聞き終わった人は、行の左の「聞いた」にチェックを入れます。行が薄くなり、上に「聞いた ○ / ○名」と出ます。チェックはその日ごとに<b>このパソコンのこのブラウザ</b>が覚えているので、ページを開き直して同じ日のファイルを読み込めば残っています（最後にさわってから2週間で消えます）。</p>
+    <h4>4. 印刷・Excel</h4>
+    <p>「🖨 印刷」では「時間帯ごと（朝・昼・晩で1枚ずつ）」か「1枚にまとめる」、縦・横を選べます。A4 1枚に収まるように文字の大きさを自動で合わせます。色が出ないときは、印刷画面の「詳細設定」で「背景のグラフィック」をオンにしてください。「⬇ Excelに出力」で一覧をExcelに保存できます。</p>
+    <h4>使えるブラウザ</h4>
+    <p>Chrome か Edge をおすすめします。</p>
+  </div>
+</div>
+
+<!-- 印刷プレビュー -->
+<div class="mo" id="prtMo" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mbox" style="max-width:900px;width:96vw" onclick="event.stopPropagation()">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h3 style="margin:0">🖨 印刷プレビュー</h3>
+      <div class="seg" id="prtOrient"><button data-o="portrait" onclick="setOrient('portrait')">縦</button><button data-o="landscape" onclick="setOrient('landscape')">横</button></div>
+      <div class="seg" id="prtSplit"><button data-v="slot" onclick="setPrintOne(false)">時間帯ごと</button><button data-v="one" onclick="setPrintOne(true)">1枚にまとめる</button></div>
+      <span style="flex:1"></span>
+      <button class="btn" onclick="document.getElementById('prtMo').style.display='none'">閉じる</button>
+      <button class="btn btn-p" onclick="doPrint()">🖨 印刷する</button>
+    </div>
+    <div id="prtInfo" style="font-size:11px;color:var(--ts);margin-bottom:8px"></div>
+    <div id="prtPages" style="max-height:68vh;overflow:auto;background:#d9d6cf;padding:12px;border-radius:var(--rs);display:flex;flex-direction:column;align-items:center;gap:12px"></div>
+    <p style="font-size:11px;color:var(--tt);margin-top:8px">色が出ないときは、印刷画面の「詳細設定」で「背景のグラフィック」をオンにしてください。余白と倍率は「既定」「100%」のままにしてください。</p>
+  </div>
+</div>
+<div id="printRoot"></div>
+<style id="pageStyle">@page{size:A4 portrait;margin:8mm}</style>
+<div class="toast" id="toast" style="display:none"></div>
+
+<script>
+// ═══════════════════════
+// 共通
+// ═══════════════════════
+function E(s){const d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
+function toast(m){const el=document.getElementById('toast');el.innerHTML=m;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>{el.style.display='none'},3200)}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+// 名前は「山田 太郎」「山田　太郎」「山田太郎」を同じ人として扱う
+function normName(s){return String(s||'').normalize('NFKC').replace(/[\s　]+/g,'').toLowerCase()}
+function idKey(s){const t=String(s||'').normalize('NFKC').trim();return /^\d+$/.test(t)?String(parseInt(t,10)):t.toLowerCase()}
+const cellTxt=v=>String(v??'').normalize('NFKC').replace(/[\s　]+/g,' ').trim();
+function hm(t){const m=String(t||'').match(/(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):null}
+
+// ── 設定（区切りの時刻・印刷の向きなど）はこのブラウザに覚える ──
+const SET_DEF={cut1:'13:00',cut2:'17:00',orient:'portrait',printOne:true};
+let setv={...SET_DEF};
+try{const s=JSON.parse(localStorage.getItem('jkzm_settings')||'null');if(s)setv={...SET_DEF,...s}}catch(e){}
+function saveSet(){try{localStorage.setItem('jkzm_settings',JSON.stringify(setv))}catch(e){}}
+
+// ═══════════════════════
+// 状態
+// ═══════════════════════
+let misRows=null,misFileName='',misMode='auto',misSlot='all';
+let resvRowsAll=null,resvFileName='',resvDateVal='',resvLabel='';
+
+// 日付を「2026-12-05」に（Excelの日付の数値・日付・「2026/12/5」などの文字）
+function misDateStr(v){
+  if(v===null||v===undefined||v==='')return '';
+  if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Math.round((v-25569)*86400000));return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}
+  if(v instanceof Date&&!isNaN(v))return v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0');
+  const m=String(v).normalize('NFKC').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):'';
+}
+// ═══════════════════════
+// 次講座未設定者一覧を読む（見出しの行：受講生番号・受講生氏名…）
+// ═══════════════════════
+function parseMisGrid(g){
+  for(let i=0;i<Math.min(g.length,15);i++){
+    const row=(g[i]||[]).map(v=>cellTxt(v));
+    const col=re=>row.findIndex(s=>re.test(s));
+    const ci=col(/受講生(番号|ID|ＩＤ|No)|^ID$|^No\.?$|^番号$/i),cn=col(/氏名|受講生名|^名前$/);
+    if(cn<0)continue;
+    const cs=col(/ステータス|状態/),cd=col(/来校予定|次回来校|予定日/),cc=col(/受講中/);
+    const out=[];
+    for(let j=i+1;j<g.length;j++){const r=g[j]||[];const name=cellTxt(r[cn]);if(!name)continue;
+      out.push({id:ci>=0?cellTxt(r[ci]).normalize('NFKC'):'',name,status:cs>=0?cellTxt(r[cs]):'',next:cd>=0?misDateStr(r[cd]):'',course:cc>=0?cellTxt(r[cc]):''})}
+    return out;
+  }
+  return null;
+}
+
+// ═══════════════════════
+// 予約一覧を読む
+// ═══════════════════════
+// 予約の時刻を 'H:MM' にする。Excelの時刻の値（1日=1 の小数）、「10:00」「10時30分」「午後1:00」「1:00 PM」に対応
+function toHM(v){
+  if(v===null||v===undefined||v==='')return null;
+  const fmt=min=>{min=((Math.round(min)%1440)+1440)%1440;return Math.floor(min/60)+':'+String(min%60).padStart(2,'0')};
+  if(v instanceof Date&&!isNaN(v))return fmt(v.getHours()*60+v.getMinutes());
+  if(typeof v==='number'){
+    if(v%1!==0)return fmt((v%1)*1440);
+    if(v>=0&&v<=24)return fmt(v*60);
+    return null;
+  }
+  const s=String(v).normalize('NFKC').trim();
+  if(/^\d*\.\d+$/.test(s))return fmt((parseFloat(s)%1)*1440);
+  if(/^\d{1,2}$/.test(s)&&+s<=24)return fmt(+s*60);
+  const m=s.match(/(\d{1,2})\s*(?::|時)\s*(\d{1,2})?/);
+  if(!m)return null;
+  let h=parseInt(m[1],10);const mi=m[2]?parseInt(m[2],10):0;
+  const pm=/午後|PM|P\.M\./i.test(s),am=/午前|AM|A\.M\./i.test(s);
+  if(pm&&h<12)h+=12;if(am&&h===12)h=0;
+  return fmt(h*60+mi);
+}
+// 受講生予約一覧（見出し: ID／受講生氏名／開始時間／終了時間／確認事項／受講中講座名／次講座①〜③）
+function parseResvGrid(grid){
+  let hi=-1,cols={};
+  for(let i=0;i<Math.min(grid.length,30)&&hi<0;i++){
+    const m={};(grid[i]||[]).forEach((v,j)=>{const t=cellTxt(v);if(t)m[t]=j});
+    if(m['ID']!==undefined&&(m['受講生氏名']!==undefined||m['開始時間']!==undefined)){hi=i;cols=m}
+  }
+  if(hi<0)return null;
+  const C={id:cols['ID'],name:cols['受講生氏名']??cols['氏名']??1,start:cols['開始時間'],end:cols['終了時間'],status:cols['確認事項'],course:cols['受講中講座名'],
+    next:['次講座①','次講座②','次講座③'].map(k=>cols[cellTxt(k)]).filter(x=>x!==undefined)};
+  let date='';
+  for(let i=0;i<hi;i++){const m=(grid[i]||[]).map(cellTxt).join(' ').match(/対象日[:：]?\s*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/);if(m){date=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');break}}
+  const rows=[];
+  for(let i=hi+1;i<grid.length;i++){
+    const r=grid[i]||[];
+    const id=typeof r[C.id]==='number'?String(Math.round(r[C.id])):cellTxt(r[C.id]),name=cellTxt(r[C.name]);
+    if(!id||!name||!/^[0-9A-Za-z\-]+$/.test(id))continue;
+    const g=k=>C[k]!==undefined?cellTxt(r[C[k]]):'';
+    const t=k=>C[k]!==undefined?(toHM(r[C[k]])||cellTxt(r[C[k]])):'';
+    rows.push({sys:true,id,name,start:t('start'),end:t('end'),status:g('status'),course:g('course'),next:C.next.map(j=>cellTxt(r[j])).filter(Boolean)});
+  }
+  return {rows,date,kind:'list'};
+}
+// 同じシートに「時間割」と「一覧」の両方があるときは、読めた人数の多いほうを使う
+function parseResvAny(g){
+  const a=parseResvGrid(g),b=parseResvSlotGrid(g);
+  const na=a&&a.rows.length||0,nb=b&&b.rows.length||0;
+  if(na||nb)return nb>na?b:a;
+  return a||b;
+}
+function isTimeCell(v){
+  if(typeof v==='number')return v>0&&v<1;
+  if(v instanceof Date)return true;
+  return /^\s*\d{1,2}\s*(?::\s*\d{2}(?::\d{2})?|時(?:\s*\d{1,2}\s*分)?)\s*[〜~～\-ー]?\s*$/.test(String(v||'').normalize('NFKC'));
+}
+// 名前のマスを ID・名前・記号に分ける。「04020 木下 慶」「★04020 木下 慶」「木下 慶 04020」「木下 慶(04020)」「木下 慶」に対応
+function resvNameCell(s0,legend){
+  if(!s0)return null;
+  let m=s0.match(/^([^0-9０-９]*?)\s*([0-9０-９]{3,8})\s*(.+)$/);
+  if(m&&m[1].replace(/\s/g,'').length<=3&&/[^\s0-9０-９()（）\[\]［］]/.test(m[3]))return {marks:[...m[1].replace(/\s/g,'')],id:m[2].normalize('NFKC'),name:cellTxt(m[3])};
+  m=s0.match(/^(.+?)\s*[\(（\[［]?\s*([0-9０-９]{3,8})\s*[\)）\]］]?$/);
+  let marks=[],name,id='';
+  if(m){name=m[1];id=m[2].normalize('NFKC')}else name=s0;
+  while(name.length>1){const ch=name[0];
+    if(/[①-⑳★☆◎○●◆◇■□▲△※]/.test(ch)||(legend[ch]&&/^\s/.test(name.slice(1)))){marks.push(ch);name=name.slice(1).trim()}else break}
+  name=cellTxt(name);
+  if(!name||name.length<2||!/[^\d\s:：.\-ー>]/.test(name)||/^#/.test(name))return null;
+  return {marks,id,name};
+}
+// 教室予約一覧表（時間割の形）：時刻の行の下に、時刻の列ごとに「ID　名前」が並ぶ。「---------->>」は左の時間からの続き
+function parseResvSlotGrid(grid){
+  let hr=-1,slots=[];
+  for(let i=0;i<Math.min(grid.length,40)&&hr<0;i++){
+    const s=[];(grid[i]||[]).forEach((v,j)=>{if(isTimeCell(v)){const t=toHM(v);if(t)s.push({col:j,min:hm(t)})}});
+    if(s.length>=3){hr=i;slots=s}
+  }
+  if(hr<0)return null;
+  slots.sort((a,b)=>a.col-b.col);
+  const hmTxt=min=>Math.floor(min/60)+':'+String(min%60).padStart(2,'0');
+  const slotEnd=k=>{const nx=slots[k+1];const dur=nx&&nx.min>slots[k].min?Math.min(60,nx.min-slots[k].min):60;return slots[k].min+dur};
+  let date='';const legend={};
+  for(let i=0;i<hr;i++)(grid[i]||[]).forEach(v=>{
+    if(!date){
+      if(typeof v==='number'&&v>40000&&v<80000&&v%1===0){const dt=new Date(Math.round((v-25569)*86400000));date=dt.getUTCFullYear()+'-'+String(dt.getUTCMonth()+1).padStart(2,'0')+'-'+String(dt.getUTCDate()).padStart(2,'0')}
+      else if(v instanceof Date){date=v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0')}
+      else{const m=String(v||'').normalize('NFKC').match(/(20\d{2})\s*[\/年.-]\s*(\d{1,2})\s*[\/月.-]\s*(\d{1,2})/);if(m)date=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0')}
+    }
+    String(v||'').split(/[\s　]+/).forEach(part=>{const m=part.match(/^(.)・{2,}(.+)$/);if(m)legend[m[1]]=m[2]});
+  });
+  const isCont=s=>/>>|→|^[-ー－―]{3,}/.test(s);
+  const found=[];
+  for(let i=hr+1;i<grid.length;i++){
+    const r=grid[i]||[];let active=null;
+    slots.forEach((sl,k)=>{
+      const raw=r[sl.col];const s=cellTxt(raw);
+      if(s&&isCont(s)){if(active){active.endMin=slotEnd(k);active.k=k}return}
+      if(!s)return;
+      const s0=String(raw??'').replace(/[\s　]+/g,' ').trim();
+      const nm=resvNameCell(s0,legend);
+      if(!nm){active=null;return}
+      active={id:nm.id,name:nm.name,startMin:sl.min,endMin:slotEnd(k),k,marks:nm.marks};
+      found.push(active);
+    });
+  }
+  // 同じ人が別の時間にも予約しているときは1人にまとめる
+  const by={};
+  found.forEach(f=>{const key=idKey(f.id)+'|'+normName(f.name);(by[key]=by[key]||[]).push(f)});
+  const rows=Object.values(by).map(list=>{
+    list.sort((a,b)=>a.startMin-b.startMin);
+    const f=list[0];
+    return {id:f.id,name:f.name,start:hmTxt(f.startMin),end:hmTxt(f.endMin),
+      more:list.slice(1).map(x=>hmTxt(x.startMin)+'〜'+hmTxt(x.endMin)),ranges:list.map(x=>[x.startMin,x.endMin]),
+      status:'',course:'',next:[],sys:false};
+  }).sort((a,b)=>hm(a.start)-hm(b.start));
+  return {rows,date,kind:'slot'};
+}
+function resvGridOf(ws){return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''})}
+// 予約一覧のブックを読む（時間割の形・一覧の形）。読めなければ null
+function readResvWorkbook(wb){
+  const ps=wb.SheetNames.map(sn=>parseResvAny(resvGridOf(wb.Sheets[sn]))).filter(p=>p&&p.rows.length);
+  const slotPs=ps.filter(p=>p.kind==='slot').sort((a,b)=>b.rows.length-a.rows.length);
+  if(slotPs.length)return slotPs[0];
+  if(!ps.length)return null;
+  const seen=new Set(),rows=[];ps.forEach(p=>p.rows.forEach(r=>{const k=idKey(r.id)+'|'+normName(r.name)+'|'+r.start+'|'+r.end;if(!seen.has(k)){seen.add(k);rows.push(r)}}));
+  rows.sort((a,b)=>(hm(a.start)??9999)-(hm(b.start)??9999));
+  return {rows,date:(ps.find(p=>p.date)||{}).date||'',kind:'list'};
+}
+// ── 関数（数式）の計算 ──
+// システムが作ったファイルには関数の答えが入っていないことがあるので、予約一覧表で使われる程度の関数をここで計算する
+function fillFormulaValues(wb){
+  let done=0;const memo=new Map(),busy=new Set();
+  const need=cl=>cl&&cl.f&&(cl.v===undefined||cl.v===null||cl.v===''||cl.t==='z');
+  function cellVal(sn,addr){
+    const ws=wb.Sheets[sn];if(!ws)throw 'ref';
+    const cl=ws[addr];if(!cl)return '';
+    if(need(cl)){const k=sn+'!'+addr;if(memo.has(k))return memo.get(k);if(busy.has(k))throw 'cycle';
+      busy.add(k);let v;try{v=evalF(sn,cl.f)}finally{busy.delete(k)}
+      memo.set(k,v);setCell(cl,v);return v}
+    if(cl.t==='e')throw 'err';
+    return cl.v??'';
+  }
+  function setCell(cl,v){if(typeof v==='number'){cl.t='n';cl.v=v}else if(typeof v==='boolean'){cl.t='b';cl.v=v}else{cl.t='s';cl.v=String(v)}cl.w=String(v);done++}
+  function tokens(s){
+    const out=[];let i=0;
+    const re=/^(?:"((?:[^"]|"")*)"|((?:'[^']+'|[^\s'!(),:&=<>+\-*\/^"]+)!)?(\$?[A-Z]{1,3}\$?\d+)(?::(\$?[A-Z]{1,3}\$?\d+))?(?![A-Za-z0-9_(])|(\d+(?:\.\d+)?)|([A-Za-z_][A-Za-z0-9_.]*)\s*\(|(TRUE|FALSE)\b|(<>|<=|>=|[=<>&+\-*\/(),])|(#[A-Z\/0!?]+[!?]?))/i;
+    while(i<s.length){
+      if(/\s/.test(s[i])){i++;continue}
+      const m=s.slice(i).match(re);if(!m)throw 'tok';
+      if(m[1]!==undefined)out.push({t:'s',v:m[1].replace(/""/g,'"')});
+      else if(m[3]){if(m[4])throw 'range';out.push({t:'r',sh:m[2]?m[2].slice(0,-1).replace(/^'|'$/g,''):null,a:m[3].replace(/\$/g,'')})}
+      else if(m[5]!==undefined)out.push({t:'n',v:parseFloat(m[5])});
+      else if(m[6])out.push({t:'f',v:m[6].toUpperCase()});
+      else if(m[7])out.push({t:'n',v:m[7].toUpperCase()==='TRUE'});
+      else if(m[8])out.push({t:'o',v:m[8]});
+      else throw 'err';
+      i+=m[0].length;
+    }
+    return out;
+  }
+  function evalF(sn,f){
+    const tk=tokens(String(f).replace(/^=/,''));let p=0;
+    const peek=()=>tk[p],take=()=>tk[p++];
+    const isOp=v=>peek()&&peek().t==='o'&&peek().v===v;
+    const str=v=>typeof v==='boolean'?(v?'TRUE':'FALSE'):String(v??'');
+    const num=v=>{if(typeof v==='number')return v;if(typeof v==='boolean')return v?1:0;if(v===''||v==null)return 0;const n=Number(v);if(isNaN(n))throw 'val';return n};
+    const truthy=v=>typeof v==='boolean'?v:typeof v==='number'?v!==0:v===''?false:(()=>{const u=String(v).toUpperCase();if(u==='TRUE')return true;if(u==='FALSE')return false;throw 'val'})();
+    function cmp(a,b,op){
+      let r;
+      if(a===''&&typeof b==='number')a=0;if(b===''&&typeof a==='number')b=0;
+      if(typeof a==='number'&&typeof b==='number')r=a<b?-1:a>b?1:0;
+      else if(typeof a==='string'&&typeof b==='string'){const x=a.toLowerCase(),y=b.toLowerCase();r=x<y?-1:x>y?1:0}
+      else if(typeof a==='boolean'&&typeof b==='boolean')r=(a?1:0)-(b?1:0);
+      else r=typeof a==='number'?-1:typeof a==='string'?(typeof b==='number'?1:-1):1;
+      return op==='='?r===0:op==='<>'?r!==0:op==='<'?r<0:op==='>'?r>0:op==='<='?r<=0:r>=0;
+    }
+    function expr(){let a=concat();while(peek()&&peek().t==='o'&&['=','<>','<','>','<=','>='].includes(peek().v)){const op=take().v;a=cmp(a,concat(),op)}return a}
+    function concat(){let a=add();while(isOp('&')){take();a=str(a)+str(add())}return a}
+    function add(){let a=mul();while(isOp('+')||isOp('-')){const op=take().v;const b=mul();a=op==='+'?num(a)+num(b):num(a)-num(b)}return a}
+    function mul(){let a=unary();while(isOp('*')||isOp('/')){const op=take().v;const b=unary();a=op==='*'?num(a)*num(b):num(a)/num(b)}return a}
+    function unary(){if(isOp('-')){take();return -num(unary())}if(isOp('+')){take();return num(unary())}return prim()}
+    function args(){const list=[];if(isOp(')')){take();return list}
+      for(;;){list.push(p);skipArg();if(isOp(',')){take();continue}if(isOp(')')){take();return list}throw 'syn'}}
+    function skipArg(){let d=0;while(p<tk.length){const t=tk[p];if(t.t==='f'){d++;p++;continue}if(t.t==='o'&&t.v==='('){d++;p++;continue}if(t.t==='o'&&t.v===')'){if(d===0)return;d--;p++;continue}if(t.t==='o'&&t.v===','&&d===0)return;p++}}
+    function argAt(pos){const save=p;p=pos;const v=expr();p=save;return v}
+    function prim(){
+      const t=take();if(!t)throw 'syn';
+      if(t.t==='s'||t.t==='n')return t.v;
+      if(t.t==='r')return cellVal(t.sh||sn,t.a);
+      if(t.t==='o'&&t.v==='('){const v=expr();if(!isOp(')'))throw 'syn';take();return v}
+      if(t.t==='f'){
+        const a=args(),A=i=>argAt(a[i]);
+        switch(t.v){
+          case 'IF':return truthy(A(0))?(a.length>1?A(1):true):(a.length>2?A(2):false);
+          case 'AND':return a.every((_,i)=>truthy(A(i)));
+          case 'OR':return a.some((_,i)=>truthy(A(i)));
+          case 'NOT':return !truthy(A(0));
+          case 'IFERROR':try{return A(0)}catch(e){if(e==='err'||e==='val'||e==='ref')return A(1);throw e}
+          case 'TRIM':return str(A(0)).replace(/ +/g,' ').trim();
+          case 'LEN':return str(A(0)).length;
+          case 'ISBLANK':return A(0)==='';
+          case 'CONCATENATE':return a.map((_,i)=>str(A(i))).join('');
+          default:throw 'func';
+        }
+      }
+      throw 'syn';
+    }
+    const v=expr();if(p!==tk.length)throw 'syn';return v;
+  }
+  wb.SheetNames.forEach(sn=>{const ws=wb.Sheets[sn];for(const a in ws){if(a[0]==='!')continue;const cl=ws[a];
+    if(need(cl)){try{cellVal(sn,a)}catch(e){}}}});
+  return done;
+}
+
+// ═══════════════════════
+// ファイルの読み込み（何個でも・順番は自由。中身を見てどちらのファイルか判断する）
+// ═══════════════════════
+async function loadMisFiles(e){
+  const files=[...(e.target.files||[])];if(e.target.value!==undefined)e.target.value='';if(!files.length)return;
+  if(typeof XLSX==='undefined'){toast('⚠ Excelを読む部品を読み込めませんでした<div class="t-sub">インターネットにつながっているか確認して、ページを開き直してください</div>');return}
+  const done=[],ng=[];
+  for(const f of files){
+    try{
+      const buf=await f.arrayBuffer();
+      const wb=XLSX.read(new Uint8Array(buf),{type:'array',cellFormula:true,sheetStubs:true});
+      fillFormulaValues(wb);
+      const pr=readResvWorkbook(wb);
+      if(pr&&pr.rows.length){
+        const m=f.name.match(/(20\d{2})[-_\/.年]?(\d{1,2})[-_\/.月]?(\d{1,2})/);
+        const date=pr.date||(m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):'');
+        resvRowsAll=pr.rows;resvFileName=f.name;resvDateVal=date;resvLabel=date?date.slice(5).replace('-','/'):'予約一覧';misSlot='all';
+        done.push('📅 予約一覧 '+pr.rows.length+'名（'+f.name+'）');continue;
+      }
+      let rows=null;
+      for(const sn of wb.SheetNames){const r=parseMisGrid(XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:''}));if(r&&r.length){rows=r;break}}
+      if(rows){misRows=rows;misFileName=f.name;done.push('🗒 次講座未設定者 '+rows.length+'名（'+f.name+'）');continue}
+      ng.push(f.name);
+    }catch(err){ng.push(f.name+'（'+err.message+'）')}
+  }
+  renderMis();
+  toast((done.length?'読み込みました<div class="t-sub">'+done.map(E).join('<br>')+'</div>':'')+(ng.length?'<div class="t-sub" style="color:#ffcf8a">⚠ どちらのファイルか分かりませんでした：'+ng.map(E).join('、')+'</div>':''));
+}
+function clearMis(){misRows=null;misFileName='';renderMis()}
+function clearResv(){resvRowsAll=null;resvFileName='';resvDateVal='';resvLabel='';misSlot='all';renderMis()}
+
+// ═══════════════════════
+// 一覧
+// ═══════════════════════
+function misResv(r){
+  if(!resvRowsAll)return null;
+  const k=r.id?idKey(r.id):'',nn=normName(r.name);
+  return resvRowsAll.find(x=>normName(x.name)===nn)||(k?resvRowsAll.find(x=>x.id&&idKey(x.id)===k):null)||null;
+}
+function misCurMode(){return misMode==='all'||!resvRowsAll?'all':'resv'}
+function misList(){
+  if(!misRows)return [];
+  const mode=misCurMode(),out=[];
+  misRows.forEach(r=>{const rv=misResv(r);if(mode==='resv'&&!rv)return;out.push({...r,rv})});
+  const byId=(a,b)=>String(a.id).localeCompare(String(b.id),'ja',{numeric:true});
+  if(mode==='resv')out.sort((a,b)=>(hm(a.rv&&a.rv.start)??9999)-(hm(b.rv&&b.rv.start)??9999)||byId(a,b));
+  else out.sort(byId);
+  return out;
+}
+// ── 朝・昼・晩（予約の時間が重なる時間帯すべてに入れる。例 11:00〜15:00 → 朝と昼） ──
+const SLOT_NAMES=['朝','昼','晩'];
+function slotsOf(rv){
+  const s=hm(rv&&rv.start);if(s===null)return [3];
+  const a=hm(setv.cut1)??780,b=hm(setv.cut2)??1020,bd=[-Infinity,a,b,Infinity];
+  const rs=rv.ranges||[[s,hm(rv.end)]];const hit=new Set();
+  rs.forEach(([st,en])=>{if(st===null||st===undefined)return;
+    if(en!==null&&en!==undefined&&en>st){for(let k=0;k<3;k++)if(st<bd[k+1]&&en>bd[k])hit.add(k)}
+    else hit.add(st<a?0:st<b?1:2)});
+  return hit.size?[...hit].sort():[3];
+}
+function slotOf(rv){return slotsOf(rv)[0]}
+function inSlot(rv,k){return slotsOf(rv).includes(k)}
+function slotRange(i){return i===0?'〜'+setv.cut1:i===1?setv.cut1+'〜'+setv.cut2:i===2?setv.cut2+'〜':'時間不明'}
+function slotTitle(i){return (i<3?SLOT_NAMES[i]:'時間不明')+'（'+slotRange(i)+'）'}
+function resvTimeTxt(i){if(!i||!i.start)return '';const s=hm(i.start),e=hm(i.end);return i.start+(i.end?'〜'+i.end:'')+(s!==null&&e!==null&&e>s?'（'+(Math.round((e-s)/6)/10)+'h）':'')+(i.more&&i.more.length?'＋'+i.more.join('・'):'')+(slotsOf(i).length>1?'（'+slotsOf(i).map(k=>SLOT_NAMES[k]).join('・')+'）':'')}
+function dateLabel(){
+  if(!resvDateVal)return resvLabel||'';
+  const [y,m,dd]=resvDateVal.split('-').map(Number);const w='日月火水木金土'[new Date(y,m-1,dd).getDay()];
+  return m+'/'+dd+'（'+w+'）';
+}
+function setCuts(){
+  const a=document.getElementById('cut1').value,b=document.getElementById('cut2').value;
+  if(hm(a)!==null&&hm(b)!==null&&hm(a)<hm(b)){setv={...setv,cut1:a,cut2:b};saveSet()}
+  else toast('区切りの時刻は「朝と昼」＜「昼と晩」にしてください');
+  renderMis();
+}
+
+// ── 「聞いた」のチェック：その日ごとに、このパソコンのブラウザに覚えておく ──
+function misAskDay(){return resvDateVal||todayStr()}
+function misAskKey(r){return (r.id?idKey(r.id):'')+'|'+normName(r.name)}
+function misAskGet(){try{const v=JSON.parse(localStorage.getItem('jkzm_asked_'+misAskDay())||'null');return new Set(Array.isArray(v)?v:(v&&v.k)||[])}catch(e){return new Set()}}
+function misAskSet(r,on){
+  const s=misAskGet(),k=misAskKey(r);on?s.add(k):s.delete(k);
+  try{localStorage.setItem('jkzm_asked_'+misAskDay(),JSON.stringify({t:Date.now(),k:[...s]}));
+    // 最後にさわってから2週間たったチェックは消す
+    const lim=Date.now()-14*86400000;
+    Object.keys(localStorage).filter(x=>x.startsWith('jkzm_asked_')).forEach(x=>{try{const v=JSON.parse(localStorage.getItem(x));if(!v||!v.t||v.t<lim)localStorage.removeItem(x)}catch(e){localStorage.removeItem(x)}})}catch(e){}
+}
+let _misShown=[];
+function toggleAsk(i,cb){const r=_misShown[i];if(!r)return;misAskSet(r,cb.checked);renderMis()}
+function setMisMode(v){misMode=v;misSlot='all';renderMis()}
+function setMisSlot(v){misSlot=v;renderMis()}
+
+function renderMis(){
+  const el=document.getElementById('misTable');
+  document.getElementById('misCard1').classList.toggle('done',!!misRows);
+  document.getElementById('misCard2').classList.toggle('done',!!resvRowsAll);
+  document.getElementById('misFname').innerHTML=misRows?'✅ 読み込み済み：<b>'+misRows.length+'名</b>　'+E(misFileName)+' <a href="#" onclick="event.stopPropagation();clearMis();return false">外す</a>':'⬜ まだ読み込んでいません（クリックで選ぶ）';
+  document.getElementById('misResvName').innerHTML=resvRowsAll?'✅ 読み込み済み：<b>'+E(dateLabel())+' '+resvRowsAll.length+'名</b>　'+E(resvFileName)+' <a href="#" onclick="event.stopPropagation();clearResv();return false">外す</a>':'⬜ まだ読み込んでいません（クリックで選ぶ）';
+  const mode=misCurMode();
+  const btn=(v,label,dis)=>'<button class="'+(mode===v?'on':'')+'"'+(dis?' disabled title="予約一覧を読み込むと使えます"':'')+' onclick="setMisMode(\''+v+'\')">'+label+'</button>';
+  document.getElementById('misModeSeg').innerHTML=btn('resv','予約一覧に載っている人',!resvRowsAll)+btn('all','全員');
+  const sv=(id,v)=>{const x=document.getElementById(id);if(x&&document.activeElement!==x)x.value=v};
+  sv('cut1',setv.cut1);sv('cut2',setv.cut2);
+  if(!misRows){el.innerHTML='<div style="padding:28px;text-align:center;color:var(--tt)">次講座未設定者一覧を読み込んでください（予約一覧と一緒に選べます）</div>';document.getElementById('misSlotBar').style.display='none';document.getElementById('misNote').textContent='';return}
+  const all=misList();
+  const bar=document.getElementById('misSlotBar');const useSlot=mode==='resv';bar.style.display=useSlot?'':'none';
+  let rows=all,rowSlot=null;
+  if(useSlot){
+    const cnt=[0,0,0,0];all.forEach(r=>slotsOf(r.rv).forEach(k=>cnt[k]++));
+    const sb=(v,label)=>'<button class="'+(misSlot===v?'on':'')+'" onclick="setMisSlot('+(typeof v==='number'?v:"'"+v+"'")+')">'+label+'</button>';
+    document.getElementById('misSlotSeg').innerHTML=sb('all','全部 '+all.length)+[0,1,2].map(i=>sb(i,SLOT_NAMES[i]+' '+cnt[i])).join('')+(cnt[3]?sb(3,'時間不明 '+cnt[3]):'');
+    if(misSlot!=='all')rows=all.filter(r=>inSlot(r.rv,misSlot));
+    else{const ex=[];rowSlot=[];[0,1,2,3].forEach(k=>all.forEach(r=>{if(inSlot(r.rv,k)){ex.push(r);rowSlot.push(k)}}));rows=ex}
+  }
+  const asked=misAskGet();
+  document.getElementById('misNote').innerHTML=(mode==='resv'?E(dateLabel())+' の予約者のうち、次講座が未設定の人':'次講座未設定者の全員'+(resvRowsAll?'':'（予約一覧も読み込むと、その日に来る人だけに絞れます）'))+'：<b>'+all.length+'名</b>'+(all.length?'　／　聞いた <b>'+all.filter(r=>asked.has(misAskKey(r))).length+'</b> / '+all.length+'名':'');
+  if(!rows.length){el.innerHTML='<div style="padding:28px;text-align:center;color:var(--tt)">'+(mode==='resv'?'予約一覧に載っている人の中に、次講座未設定の人はいません':'該当する人がいません')+'</div>';return}
+  _misShown=rows;
+  el.innerHTML='<table class="prg-tb"><thead><tr><th title="聞いたらチェック（その日ごとに、このパソコンに覚えます）">聞いた</th>'+(mode==='resv'?'<th>予約</th>':'')+'<th>ID</th><th style="text-align:left">名前</th><th style="text-align:left">受講中講座（教室システム）</th></tr></thead><tbody>'+
+    rows.map((r,ri)=>{
+      const sl=rowSlot?rowSlot[ri]:null;
+      const hd=(rowSlot&&(ri===0||rowSlot[ri-1]!==sl))?'<tr class="slot-hd"><td colspan="5">'+E(slotTitle(sl))+'　'+rowSlot.filter(x=>x===sl).length+'名</td></tr>':'';
+      const t1=mode==='resv'?'<td class="mono">'+E(resvTimeTxt(r.rv))+'</td>':'';
+      const st=r.status&&r.status!=='通常'?' <span class="stop-b">'+E(r.status)+'</span>':'';
+      const ak=asked.has(misAskKey(r));
+      return hd+'<tr class="mis-row'+(ak?' asked':'')+'"><td><input type="checkbox" class="ask-cb"'+(ak?' checked':'')+' onchange="toggleAsk('+ri+',this)" title="聞いたらチェック"></td>'+t1+'<td class="mono">'+E(r.id)+'</td><td class="nm">'+E(r.name)+st+'</td>'+
+        '<td style="text-align:left;white-space:normal">'+(r.course?E(r.course):'<span style="color:var(--tt)">—</span>')+'</td></tr>';
+    }).join('')+'</tbody></table>';
+}
+
+// ═══════════════════════
+// 印刷（A4 1枚に収める）
+// ═══════════════════════
+const MMPX=96/25.4;
+function pageSize(){return setv.orient==='landscape'?{w:297,h:210}:{w:210,h:297}}
+function groupRowsHtml(rows,rowHtml,cols){
+  let out='';
+  [0,1,2,3].forEach(k=>{const g=rows.filter(r=>slotOf(r.rv)===k);if(!g.length)return;
+    out+='<tr class="p-slot"><td colspan="'+cols+'">'+E(slotTitle(k))+'　'+g.length+'名</td></tr>'+g.map(rowHtml).join('')});
+  return out;
+}
+function misPrintPage(slot,rows){
+  const mode=misCurMode(),askSet=misAskGet();
+  const title='次講座未設定　'+E(mode==='resv'?dateLabel():'')+'　'+E(slot==='all'?'全員':slot==='one'?'全時間帯':slotTitle(slot))+'　'+rows.length+'名';
+  const rowHtml=r=>'<tr><td class="pc" style="font-size:1.3em">'+(askSet.has(misAskKey(r))?'☑':'☐')+'</td>'+(mode==='resv'?'<td class="pt">'+E(resvTimeTxt(r.rv).replace(/（[^）]*）/,''))+'</td>':'')+'<td class="pn">'+E(r.id)+'</td><td class="pn"><b>'+E(r.name)+'</b>'+(r.status&&r.status!=='通常'?' ['+E(r.status)+']':'')+'</td><td class="pf">'+E(r.course||'')+'</td></tr>';
+  const body=slot==='one'?groupRowsHtml(rows,rowHtml,mode==='resv'?5:4):rows.map(rowHtml).join('');
+  return '<div class="ppage"><div class="pp-body"><div class="pp-title">'+title+'</div><div class="pp-cond">'+E('教室システムの次講座未設定者一覧（'+misFileName+'）'+(mode==='resv'?'のうち、予約一覧に載っている人':''))+'</div>'+
+    '<table class="pp-tb"><thead><tr><th>聞いた</th>'+(mode==='resv'?'<th>予約</th>':'')+'<th>ID</th><th>名前</th><th>受講中講座（教室システム）</th></tr></thead><tbody>'+
+    (body||'<tr><td colspan="5" style="text-align:center;padding:12px">該当なし</td></tr>')+'</tbody></table></div></div>';
+}
+function openMisPrint(){
+  const all=misList();const mode=misCurMode();
+  if(!all.length){toast('印刷する受講生がいません');return}
+  const canSplit=mode==='resv'&&misSlot==='all';
+  const slots=mode==='resv'?(misSlot==='all'?[0,1,2,3].filter(i=>all.some(r=>inSlot(r.rv,i))):[misSlot]):['all'];
+  document.getElementById('prtPages').innerHTML=canSplit&&setv.printOne?misPrintPage('one',all):slots.map(s=>misPrintPage(s,s==='all'?all:all.filter(r=>inSlot(r.rv,s)))).join('');
+  const sp=document.getElementById('prtSplit');sp.style.display=canSplit?'':'none';sp.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='one')===!!setv.printOne));
+  document.getElementById('prtMo').style.display='flex';
+  document.querySelectorAll('#prtOrient button').forEach(b=>b.classList.toggle('on',b.dataset.o===setv.orient));
+  refitPrint();
+}
+// 文字の大きさを下げて、1ページに収まる一番大きい大きさを探す
+function fitPage(pg){
+  const ps=pageSize();
+  pg.style.width=ps.w+'mm';pg.style.height=ps.h+'mm';
+  const body=pg.querySelector('.pp-body');
+  const avail=(ps.h-16)*MMPX;
+  let f=11,fits=true;
+  body.style.fontSize=f+'px';
+  if(body.scrollHeight>0){
+    while(body.scrollHeight>avail&&f>6){f=Math.round((f-0.25)*100)/100;body.style.fontSize=f+'px'}
+    fits=body.scrollHeight<=avail;
+  }
+  pg.dataset.font=f;
+  return fits;
+}
+function refitPrint(){
+  const pages=[...document.querySelectorAll('#prtPages .ppage')];
+  pages.forEach(p=>p.style.zoom='');
+  const ng=pages.filter(p=>!fitPage(p)).length;
+  const box=document.getElementById('prtPages');
+  const z=Math.min(1,(box.clientWidth-24)/(pageSize().w*MMPX));
+  if(z>0)pages.forEach(p=>p.style.zoom=z);
+  document.getElementById('prtInfo').innerHTML='A4'+(setv.orient==='landscape'?'横':'縦')+' '+pages.length+'枚・文字 '+pages.map(p=>p.dataset.font+'px').join(' / ')+
+    (ng?'　<b style="color:#c00000">⚠ '+ng+'枚は人数が多く1枚に収まりません（2枚になります）</b>':'');
+}
+function setOrient(o){setv={...setv,orient:o};saveSet();document.querySelectorAll('#prtOrient button').forEach(b=>b.classList.toggle('on',b.dataset.o===o));refitPrint()}
+function setPrintOne(on){setv={...setv,printOne:!!on};saveSet();openMisPrint()}
+function doPrint(){
+  const root=document.getElementById('printRoot');
+  root.innerHTML=[...document.querySelectorAll('#prtPages .ppage')].map(p=>{const c=p.cloneNode(true);c.style.zoom='';return c.outerHTML}).join('');
+  document.getElementById('pageStyle').textContent='@page{size:A4 '+(setv.orient==='landscape'?'landscape':'portrait')+';margin:8mm}';
+  window.print();
+}
+
+// ═══════════════════════
+// Excelに出力
+// ═══════════════════════
+function styleHeaderRow(ws,r,n){const sH={font:{bold:true,color:{rgb:'FFFFFFFF'}},fill:{patternType:'solid',fgColor:{rgb:'FF4472C4'}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:{top:{style:'thin'},bottom:{style:'thin'},left:{style:'thin'},right:{style:'thin'}}};for(let c=0;c<n;c++){const a=XLSX.utils.encode_cell({r,c});if(!ws[a])ws[a]={t:'s',v:''};ws[a].s=sH}}
+async function saveXlsx(wb,fname){
+  const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  if(window.showSaveFilePicker){try{const h=await window.showSaveFilePicker({suggestedName:fname,types:[{description:'Excel',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}]});const w=await h.createWritable();await w.write(new Uint8Array(out));await w.close();toast('⬇ 出力しました<div class="t-sub">'+E(fname)+'</div>');return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out]));a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+function exportMis(){
+  const rows=misList();if(!rows.length){toast('出力するデータがありません');return}
+  const mode=misCurMode(),asked=misAskGet();
+  const aoa=[['次講座未設定（'+(mode==='resv'?dateLabel()+'の予約者':'全員')+'・'+misFileName+'）'],[],
+    ['聞いた','予約','時間帯','受講生番号','氏名','ステータス','次回来校予定日','受講中講座（教室システム）'],
+    ...rows.map(r=>[asked.has(misAskKey(r))?'○':'',resvTimeTxt(r.rv),r.rv?slotsOf(r.rv).map(k=>k<3?SLOT_NAMES[k]:'不明').join('・'):'',r.id,r.name,r.status,r.next,r.course])];
+  const ws=XLSX.utils.aoa_to_sheet(aoa);styleHeaderRow(ws,2,8);ws['A1'].s={font:{bold:true,sz:14}};
+  ws['!cols']=[{wch:7},{wch:18},{wch:8},{wch:10},{wch:16},{wch:8},{wch:12},{wch:36}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'次講座未設定');
+  saveXlsx(wb,'次講座未設定_'+(resvDateVal||todayStr())+'.xlsx');
+}
+
+renderMis();
+</script>
+</body>
+</html>
