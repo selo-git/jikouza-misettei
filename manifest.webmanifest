@@ -1,0 +1,16 @@
+{
+  "name": "次講座未設定チェック",
+  "short_name": "次講座未設定",
+  "description": "その日に来る、次講座が未設定の受講生を朝・昼・晩に分けて一覧にします",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f1ec",
+  "theme_color": "#2f6b52",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

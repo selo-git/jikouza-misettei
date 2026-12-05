@@ -5,7 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>次講座未設定チェック</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233d6b4f'/%3E%3Ctext x='50' y='72' font-size='60' text-anchor='middle'%3E%F0%9F%97%92%3C/text%3E%3C/svg%3E">
+<meta name="description" content="教室システムの次講座未設定者一覧と予約一覧から、その日に来る次講座未設定の受講生を朝・昼・晩に分けて一覧にします。ファイルはブラウザの中だけで読み取り、保存しません。">
+<meta name="theme-color" content="#2f6b52">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="次講座未設定">
+<meta property="og:type" content="website">
+<meta property="og:title" content="次講座未設定チェック">
+<meta property="og:description" content="その日に来る、次講座が未設定の受講生を朝・昼・晩に分けて一覧に。ファイルはブラウザの中だけで読み取り、保存しません。">
+<meta property="og:url" content="https://selo-git.github.io/jikouza-misettei/">
+<meta property="og:image" content="https://selo-git.github.io/jikouza-misettei/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -21,7 +33,7 @@
 body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:13px;-webkit-font-smoothing:antialiased}
 .app{max-width:980px;margin:0 auto;padding:28px 18px 70px}
 .hd{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.logo{width:42px;height:42px;background:var(--ac);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;box-shadow:0 4px 12px rgba(47,107,82,.3)}
+.logo{width:44px;height:44px;display:block;filter:drop-shadow(0 4px 10px rgba(36,86,65,.25))}
 .hd h1{font-size:20px;font-weight:700;letter-spacing:.02em}
 .hd .sub{font-size:12px;color:var(--tt)}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--bd);border-radius:999px;background:var(--sf);color:var(--tx);font-size:12.5px;font-weight:500;font-family:inherit;cursor:pointer;transition:all .15s;white-space:nowrap}
@@ -84,6 +96,25 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);
 .help p,.help li{font-size:12.5px;color:var(--ts);line-height:1.85}
 .help ol{padding-left:1.4em;margin:6px 0}
 .help h4{font-size:13.5px;margin:16px 0 4px;color:var(--tx)}
+.help-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;position:sticky;top:-22px;background:var(--sf);padding:8px 0;z-index:2}
+.help-toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.help-toc a{font-size:12px;color:var(--ach);background:var(--acl);padding:4px 12px;border-radius:999px;text-decoration:none}
+.help-toc a:hover{background:#d5e7dc}
+.hs{padding:18px 0 6px;border-top:1px solid var(--bd);margin-top:14px;scroll-margin-top:50px}
+.hs-hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.hs-hd h4{margin:0!important;font-size:15px!important}
+.hs-n{width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.help figure{margin:10px 0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--sf2);box-shadow:var(--sh)}
+.help figure img{display:block;width:100%;height:auto}
+.hn-list{list-style:none;padding:0!important;margin:8px 0!important}
+.hn-list li{position:relative;padding-left:30px;margin:6px 0}
+.hn-list li>.hn:first-child{position:absolute;left:0;top:3px}
+.hn{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#e14834;color:#fff;font-size:12px;align-items:center;justify-content:center;}
+.tip{font-size:12.5px;color:var(--ach);background:var(--acl);border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.8}
+.tip.warn{color:#8a4b00;background:#fff4e0}
+.tip kbd{display:inline-block;padding:0 5px;border:1px solid var(--bd);border-bottom-width:2px;border-radius:4px;background:#fff;font-size:11px;font-family:inherit}
+.faq dt{font-weight:700;font-size:13px;margin-top:10px}
+.faq dd{font-size:12.5px;color:var(--ts);margin:2px 0 0 1em;line-height:1.8}
 /* Toast */
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--tx);color:#fff;padding:12px 20px;border-radius:12px;font-size:12.5px;font-weight:500;box-shadow:var(--sl);z-index:200;max-width:92vw;line-height:1.5}
 .toast .t-sub{font-weight:400;opacity:.85;font-size:11.5px;margin-top:2px}
@@ -114,10 +145,10 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);
 <body>
 <div class="app">
   <div class="hd">
-    <div class="logo">未</div>
+    <img class="logo" src="icon.svg" alt="" width="44" height="44">
     <div><h1>次講座未設定チェック</h1><div class="sub">その日に来る、次講座が未設定の受講生を時間帯ごとに</div></div>
     <span style="flex:1"></span>
-    <button class="btn" onclick="document.getElementById('helpMo').style.display='flex'">❓ 使い方</button>
+    <button class="btn" onclick="openHelp()">❓ 使い方</button>
   </div>
   <div class="priv">🔒 <span>ファイルはこのブラウザの中だけで読み取ります。送信も保存もしないので、ページを閉じる・開き直すと、読み込んだ内容と「聞いた」チェックは消えます。</span></div>
 
@@ -154,23 +185,71 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);
 </div>
 
 <!-- 使い方 -->
-<div class="mo" id="helpMo" style="display:none" onclick="if(event.target===this)this.style.display='none'">
-  <div class="mbox help" style="max-width:640px" onclick="event.stopPropagation()">
-    <div style="display:flex;align-items:center;margin-bottom:8px"><h3>❓ 使い方</h3><span style="flex:1"></span><button class="btn" onclick="document.getElementById('helpMo').style.display='none'">✕ 閉じる</button></div>
-    <h4>1. ファイルを読み込む</h4>
-    <ol>
-      <li>教室システムから <b>次講座未設定者一覧</b>（.xlsx）と、その日の <b>教室予約一覧表</b> か <b>受講生予約一覧</b>（.xlsx）を出しておきます。</li>
-      <li>①か②の枠を押して、<b>Ctrl</b> を押しながら2つとも選びます（2つまとめて枠にドラッグしてもOK）。どちらのファイルかは自動で振り分け、読み込めた枠は緑色になります。</li>
-      <li>読み込んだファイルは保存されません。ページを開き直したら、もう一度読み込みます。</li>
-    </ol>
-    <h4>2. 一覧を見る</h4>
-    <p>予約一覧に載っている人だけが、朝（〜13:00）・昼（13:00〜17:00）・晩（17:00〜）に分かれて出ます。予約が2つの時間帯にまたがる人は両方に出ます。区切りの時刻は変えられます。「全員」を押すと、次講座未設定者一覧の全員が出ます。</p>
-    <h4>3. 聞いたらチェック</h4>
-    <p>聞き終わった人は、行の左の「聞いた」にチェックを入れます（行のどこを押しても切り替わります）。行が薄くなり、上に「聞いた ○ / ○名」と出ます。<br>チェックは<b>どこにも保存しません</b>。ページを閉じたり開き直したりすると消えるので、途中で記録を残したいときは「🖨 印刷」か「⬇ Excelに出力」を使ってください（チェックが入った状態で出ます）。チェックがあるままページを閉じようとすると、確認が出ます。</p>
-    <h4>4. 印刷・Excel</h4>
-    <p>「🖨 印刷」では「時間帯ごと（朝・昼・晩で1枚ずつ）」か「1枚にまとめる」、縦・横を選べます。A4 1枚に収まるように文字の大きさを自動で合わせます。色が出ないときは、印刷画面の「詳細設定」で「背景のグラフィック」をオンにしてください。「⬇ Excelに出力」で一覧をExcelに保存できます。</p>
-    <h4>使えるブラウザ</h4>
-    <p>Chrome か Edge をおすすめします。</p>
+<div class="mo" id="helpMo" style="display:none" onclick="if(event.target===this)closeHelp()">
+  <div class="mbox help" style="max-width:820px" onclick="event.stopPropagation()">
+    <div class="help-top"><img src="icon.svg" alt="" width="34" height="34"><h3>使い方</h3><span style="flex:1"></span><button class="btn" onclick="closeHelp()">✕ 閉じる</button></div>
+    <nav class="help-toc"><a href="#h1">① 読み込む</a><a href="#h2">② 一覧を見る</a><a href="#h3">③ 聞いたらチェック</a><a href="#h4">④ 印刷・Excel</a><a href="#h5">よくある質問</a></nav>
+
+    <section class="hs" id="h1">
+      <div class="hs-hd"><span class="hs-n">1</span><h4>2つのファイルを読み込む</h4></div>
+      <p>教室システムから、次の2つの .xlsx を出しておきます。</p>
+      <figure><img src="img/step1-upload.webp" alt="ファイルを入れる2つの枠" loading="lazy" width="1400" height="258"></figure>
+      <ol class="hn-list">
+        <li><b class="hn">1</b><b>次講座未設定者一覧</b>　教室システムから出したもの</li>
+        <li><b class="hn">2</b><b>その日の予約一覧</b>　「教室予約一覧表」（時間割の形）か「受講生予約一覧」（一覧の形）のどちらでも</li>
+      </ol>
+      <div class="tip">💡 どちらかの枠を押して、<kbd>Ctrl</kbd> を押しながら<b>2つまとめて選ぶ</b>のが早いです。2つまとめて枠にドラッグしてもOK。どちらのファイルかは中身を見て自動で振り分けます。</div>
+      <p>読み込めると、枠が緑色になり、人数とファイル名が出ます。違うファイルを入れたときは「外す」で外せます。</p>
+      <figure><img src="img/step1-loaded.webp" alt="読み込み済みで緑色になった枠" loading="lazy" width="1400" height="288"></figure>
+    </section>
+
+    <section class="hs" id="h2">
+      <div class="hs-hd"><span class="hs-n">2</span><h4>一覧を見る・絞り込む</h4></div>
+      <figure><img src="img/step2-view.webp" alt="表示の切り替えと時間帯のボタン" loading="lazy" width="1400" height="282"></figure>
+      <ol class="hn-list">
+        <li><b class="hn">1</b><b>予約一覧に載っている人／全員</b>　ふだんは「予約一覧に載っている人」（その日に来る人だけ）。「全員」で未設定者一覧の全員を出せます</li>
+        <li><b class="hn">2</b><b>全部・朝・昼・晩</b>　時間帯ごとに絞れます。数字はその時間帯の人数です</li>
+        <li><b class="hn">3</b><b>区切りの時刻</b>　朝と昼・昼と晩の区切り（はじめは 13:00 と 17:00）。変えた時刻はこのブラウザが覚えます</li>
+        <li><b class="hn">4</b><b>聞いた人数</b>　チェックを入れた人数と、全体のうちどれだけ聞けたかが出ます</li>
+      </ol>
+    </section>
+
+    <section class="hs" id="h3">
+      <div class="hs-hd"><span class="hs-n">3</span><h4>聞いたらチェックを入れる</h4></div>
+      <figure><img src="img/step3-check.webp" alt="聞いたチェックと時間帯の印" loading="lazy" width="1400" height="396"></figure>
+      <ol class="hn-list">
+        <li><b class="hn">1</b><b>聞いた</b>　次の講座を聞き終わったらチェック。<b>行のどこを押しても</b>切り替わります。チェックした人は薄く・打ち消し線になります</li>
+        <li><b class="hn">2</b><b>朝・昼などの印</b>　予約が2つの時間帯にまたがる人は、両方の時間帯に出ます（どちらでチェックしても同じ人として数えます）</li>
+      </ol>
+      <div class="tip warn">⚠ チェックは<b>どこにも保存しません</b>。ページを閉じる・開き直すと消えます。途中の記録を残したいときは、印刷かExcel出力を使ってください（チェックした状態で出ます）。チェックがあるままページを閉じようとすると、確認が出ます。</div>
+    </section>
+
+    <section class="hs" id="h4">
+      <div class="hs-hd"><span class="hs-n">4</span><h4>印刷する・Excelに出す</h4></div>
+      <figure><img src="img/step4-buttons.webp" alt="印刷とExcel出力のボタン" loading="lazy" width="1400" height="282"></figure>
+      <p>右上の「🖨 印刷」を押すと、印刷プレビューが開きます。「⬇ Excelに出力」では、いま表示している一覧をそのままExcelに保存します。</p>
+      <figure><img src="img/step4-print.webp" alt="印刷プレビュー" loading="lazy" width="1400" height="1027"></figure>
+      <ol class="hn-list">
+        <li><b class="hn">1</b><b>縦／横</b>　用紙の向き</li>
+        <li><b class="hn">2</b><b>時間帯ごと／1枚にまとめる</b>　朝・昼・晩で1枚ずつ印刷するか、1枚にまとめるか（「全部」を表示しているときに選べます）</li>
+        <li><b class="hn">3</b><b>印刷する</b>　A4 1枚に収まるように、文字の大きさを自動で合わせます</li>
+      </ol>
+      <div class="tip">💡 色が出ないときは、印刷画面の「詳細設定」で「背景のグラフィック」をオンに。余白と倍率は「既定」「100%」のままにしてください。</div>
+    </section>
+
+    <section class="hs" id="h5">
+      <div class="hs-hd"><span class="hs-n">?</span><h4>よくある質問</h4></div>
+      <dl class="faq">
+        <dt>受講生の名前がインターネットに送られることはありますか？</dt>
+        <dd>ありません。ファイルはこのブラウザの中だけで読み取り、どこにも送信・保存しません。ページを閉じると消えます（ブラウザに残るのは区切りの時刻と印刷の向きだけです）。</dd>
+        <dt>「どちらのファイルか分かりませんでした」と出る</dt>
+        <dd>次講座未設定者一覧か予約一覧ではないファイルを選んでいる可能性があります。教室システムから出したままの .xlsx を選び直してください。</dd>
+        <dt>予約一覧に載っているのに出てこない人がいる</dt>
+        <dd>次講座未設定者一覧に載っていない（もう次講座が入っている）か、名前・IDが2つのファイルで違う可能性があります。「全員」に切り替えて確認できます。</dd>
+        <dt>使えるブラウザは？</dt>
+        <dd>Chrome か Edge がおすすめです。スマホでも見られますが、ファイルの読み込みと印刷はパソコンが便利です。</dd>
+      </dl>
+    </section>
   </div>
 </div>
 
@@ -565,7 +644,7 @@ function renderMis(){
   const sv=(id,v)=>{const x=document.getElementById(id);if(x&&document.activeElement!==x)x.value=v};
   sv('cut1',setv.cut1);sv('cut2',setv.cut2);
   document.getElementById('resultArea').style.display=misRows?'':'none';
-  if(!misRows){el.innerHTML='<div class="empty"><b>まず、ファイルを読み込んでください</b>次講座未設定者一覧（と、その日の予約一覧）を上の枠に入れると、ここに一覧が出ます</div>';return}
+  if(!misRows){el.innerHTML='<div class="empty"><b>まず、ファイルを読み込んでください</b>次講座未設定者一覧（と、その日の予約一覧）を上の枠に入れると、ここに一覧が出ます<div style="margin-top:14px"><button class="btn" onclick="openHelp()">📖 画像つきの使い方を見る</button></div></div>';return}
   const all=misList();
   const bar=document.getElementById('misSlotBar');const useSlot=mode==='resv';bar.style.display=useSlot?'':'none';
   let rows=all,rowSlot=null;
@@ -694,6 +773,11 @@ function exportMis(){
   saveXlsx(wb,'次講座未設定_'+(resvDateVal||todayStr())+'.xlsx');
 }
 
+function openHelp(){document.getElementById('helpMo').style.display='flex'}
+function closeHelp(){document.getElementById('helpMo').style.display='none'}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeHelp();document.getElementById('prtMo').style.display='none'}});
+// 目次のリンクはモーダルの中でスクロールする（アドレスを変えない）
+document.querySelectorAll('.help-toc a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})}));
 renderMis();
 </script>
 </body>
