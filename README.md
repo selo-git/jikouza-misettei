@@ -1,4 +1,4 @@
-<img src="icon.svg" width="72" alt="">
+<img src="icon-192.png" width="72" alt="">
 
 # 次講座未設定チェック
 
@@ -35,7 +35,7 @@
 
 ## アイコン
 
-`icon.svg`（元データ）、`favicon.ico`、`apple-touch-icon.png`（iPhone のホーム画面用）、`icon-192.png` / `icon-512.png`（`manifest.webmanifest` 用）、`img/og.png`（リンクを共有したときのプレビュー画像）。
+Gemini で生成した絵柄を加工したもの。`favicon.ico` / `favicon-32.png`（タブ用。小さくても読めるよう余白を詰めたもの）、`apple-touch-icon.png`（iPhone のホーム画面用）、`icon-192.png` / `icon-512.png` / `icon-maskable-512.png`（`manifest.webmanifest` 用）、`img/logo-96.png`（画面左上のロゴ）、`img/og.png`（リンクを共有したときのプレビュー画像）。
 
 ## 公開方法（GitHub Pages）
 
