@@ -78,13 +78,24 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);
 .lst th{font-size:11px;color:var(--tt);font-weight:600;text-align:left;padding:8px 12px;background:var(--sf2);border-bottom:1px solid var(--bd);white-space:nowrap}
 .lst td{padding:10px 12px;border-bottom:1px solid #eeebe4;vertical-align:middle}
 .lst tr:last-child td{border-bottom:none}
-.lst td.c{width:44px;text-align:center}
+.lst td.c{text-align:center}
 .lst td.mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ts)}
 .lst td.nm{font-weight:600}
 .lst td.crs{color:var(--ts);font-size:12.5px}
-.mis-row{transition:background .1s;cursor:pointer}.mis-row:hover td{background:#faf9f5}
+.mis-row{transition:background .1s}.mis-row:hover td{background:#faf9f5}
 .mis-row.asked td{background:#f6f5f1;color:var(--tt)}.mis-row.asked .nm{text-decoration:line-through;text-decoration-color:#b9b3a8;color:var(--tt)}
-.ask-cb{width:20px;height:20px;cursor:pointer;accent-color:var(--ac)}
+.ask-cb{width:20px;height:20px;cursor:pointer;accent-color:var(--ac);vertical-align:middle}
+.lst th.ck{width:62px;text-align:center;cursor:help;line-height:1.3}
+.lst th.ck small{display:block;font-size:9.5px;font-weight:500;color:var(--tt)}
+.lst td.c{cursor:pointer}
+.lst td.c:hover{background:var(--acl)!important}
+.lst td.ck-rec .ask-cb{accent-color:#3a6fb0}.lst td.ck-hold .ask-cb{accent-color:#c47a2c}
+.chkstat{display:flex;flex-direction:column;gap:4px;justify-content:center}
+.cs-row{display:grid;grid-template-columns:56px 1fr 64px;align-items:center;gap:8px}
+.cs-l{font-size:11.5px;color:var(--ts)}
+.cs-n{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;text-align:right}.cs-n small{color:var(--tt);font-weight:500}
+.cs-row .prog{margin:0}
+.chkstat .cs-row:nth-child(2) .prog i{background:#3a6fb0}.chkstat .cs-row:nth-child(3) .prog i{background:#c47a2c}
 .stop-b{display:inline-flex;padding:1px 7px;background:#fdeceb;border:1px solid #e3a49e;border-radius:999px;font-size:10px;font-weight:700;color:#b5453a;margin-left:6px;vertical-align:middle}
 .span-b{display:inline-flex;padding:0 6px;background:var(--sf2);border:1px solid var(--bd);border-radius:999px;font-size:10px;color:var(--ts);margin-left:4px}
 .empty{padding:48px 20px;text-align:center;color:var(--tt);background:var(--sf);border:1px dashed var(--bd);border-radius:var(--rl)}
@@ -150,7 +161,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);
     <span style="flex:1"></span>
     <button class="btn" onclick="openHelp()">❓ 使い方</button>
   </div>
-  <div class="priv">🔒 <span>ファイルはこのブラウザの中だけで読み取ります。送信も保存もしないので、ページを閉じる・開き直すと、読み込んだ内容と「聞いた」チェックは消えます。</span></div>
+  <div class="priv">🔒 <span>ファイルはこのブラウザの中だけで読み取ります。送信も保存もしないので、ページを閉じる・開き直すと、読み込んだ内容とチェック（聞いた・入力・取り置き）は消えます。</span></div>
 
   <div class="card">
     <div class="drop-hint">📂 2つのファイルを <kbd>Ctrl</kbd> を押しながらまとめて選ぶか、下の枠にまとめてドラッグしてください。どちらのファイルかは自動で振り分けます。</div>
@@ -188,12 +199,12 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);
 <div class="mo" id="helpMo" style="display:none" onclick="if(event.target===this)closeHelp()">
   <div class="mbox help" style="max-width:820px" onclick="event.stopPropagation()">
     <div class="help-top"><img src="icon.svg" alt="" width="34" height="34"><h3>使い方</h3><span style="flex:1"></span><button class="btn" onclick="closeHelp()">✕ 閉じる</button></div>
-    <nav class="help-toc"><a href="#h1">① 読み込む</a><a href="#h2">② 一覧を見る</a><a href="#h3">③ 聞いたらチェック</a><a href="#h4">④ 印刷・Excel</a><a href="#h5">よくある質問</a></nav>
+    <nav class="help-toc"><a href="#h1">① 読み込む</a><a href="#h2">② 一覧を見る</a><a href="#h3">③ チェック</a><a href="#h4">④ 印刷・Excel</a><a href="#h5">よくある質問</a></nav>
 
     <section class="hs" id="h1">
       <div class="hs-hd"><span class="hs-n">1</span><h4>2つのファイルを読み込む</h4></div>
       <p>教室システムから、次の2つの .xlsx を出しておきます。</p>
-      <figure><img src="img/step1-upload.webp" alt="ファイルを入れる2つの枠" loading="lazy" width="1400" height="258"></figure>
+      <figure><img src="img/step1-upload.webp" alt="ファイルを入れる2つの枠" loading="lazy" width="1400" height="260"></figure>
       <ol class="hn-list">
         <li><b class="hn">1</b><b>次講座未設定者一覧</b>　教室システムから出したもの</li>
         <li><b class="hn">2</b><b>その日の予約一覧</b>　「教室予約一覧表」（時間割の形）か「受講生予約一覧」（一覧の形）のどちらでも</li>
@@ -205,34 +216,38 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--tx);
 
     <section class="hs" id="h2">
       <div class="hs-hd"><span class="hs-n">2</span><h4>一覧を見る・絞り込む</h4></div>
-      <figure><img src="img/step2-view.webp" alt="表示の切り替えと時間帯のボタン" loading="lazy" width="1400" height="282"></figure>
+      <figure><img src="img/step2-view.webp" alt="表示の切り替えと時間帯のボタン" loading="lazy" width="1400" height="295"></figure>
       <ol class="hn-list">
         <li><b class="hn">1</b><b>予約一覧に載っている人／全員</b>　ふだんは「予約一覧に載っている人」（その日に来る人だけ）。「全員」で未設定者一覧の全員を出せます</li>
         <li><b class="hn">2</b><b>全部・朝・昼・晩</b>　時間帯ごとに絞れます。数字はその時間帯の人数です</li>
         <li><b class="hn">3</b><b>区切りの時刻</b>　朝と昼・昼と晩の区切り（はじめは 13:00 と 17:00）。変えた時刻はこのブラウザが覚えます</li>
-        <li><b class="hn">4</b><b>聞いた人数</b>　チェックを入れた人数と、全体のうちどれだけ聞けたかが出ます</li>
+        <li><b class="hn">4</b><b>チェックの進み具合</b>　「聞いた」「入力」「取り置き」それぞれ、チェックした人数と全体のうちどれだけ済んだかが出ます</li>
       </ol>
     </section>
 
     <section class="hs" id="h3">
-      <div class="hs-hd"><span class="hs-n">3</span><h4>聞いたらチェックを入れる</h4></div>
-      <figure><img src="img/step3-check.webp" alt="聞いたチェックと時間帯の印" loading="lazy" width="1400" height="396"></figure>
+      <div class="hs-hd"><span class="hs-n">3</span><h4>済んだらチェックを入れる</h4></div>
+      <p>1人に3つのチェックがあります。済んだものから順に入れていきます。</p>
+      <figure><img src="img/step3-check.webp" alt="聞いた・入力・取り置きのチェック" loading="lazy" width="1400" height="383"></figure>
       <ol class="hn-list">
-        <li><b class="hn">1</b><b>聞いた</b>　次の講座を聞き終わったらチェック。<b>行のどこを押しても</b>切り替わります。チェックした人は薄く・打ち消し線になります</li>
-        <li><b class="hn">2</b><b>朝・昼などの印</b>　予約が2つの時間帯にまたがる人は、両方の時間帯に出ます（どちらでチェックしても同じ人として数えます）</li>
+        <li><b class="hn">1</b><b>聞いた</b>　次の講座を聞き終わったら</li>
+        <li><b class="hn">2</b><b>入力</b>　聞いた内容を電子カルテに記録したら</li>
+        <li><b class="hn">3</b><b>取り置き</b>　次の講座のテキストを取り置きしたら</li>
+        <li><b class="hn">4</b><b>朝・昼などの印</b>　予約が2つの時間帯にまたがる人は、両方の時間帯に出ます（どちらでチェックしても同じ人として数えます）</li>
       </ol>
-      <div class="tip warn">⚠ チェックは<b>どこにも保存しません</b>。ページを閉じる・開き直すと消えます。途中の記録を残したいときは、印刷かExcel出力を使ってください（チェックした状態で出ます）。チェックがあるままページを閉じようとすると、確認が出ます。</div>
+      <div class="tip">💡 チェックの<b>マスのどこを押しても</b>切り替わります。3つとも済んだ人は、行が薄く・名前に打ち消し線が入ります。時間帯の見出しの右に、その時間帯で済んだ人数が出ます。</div>
+      <div class="tip warn">⚠ チェックは<b>どこにも保存しません</b>。ページを閉じる・開き直すと消えます。途中の記録を残したいときは、印刷かExcel出力を使ってください（3つのチェックがそのまま出ます）。チェックがあるままページを閉じようとすると、確認が出ます。</div>
     </section>
 
     <section class="hs" id="h4">
       <div class="hs-hd"><span class="hs-n">4</span><h4>印刷する・Excelに出す</h4></div>
-      <figure><img src="img/step4-buttons.webp" alt="印刷とExcel出力のボタン" loading="lazy" width="1400" height="282"></figure>
+      <figure><img src="img/step4-buttons.webp" alt="印刷とExcel出力のボタン" loading="lazy" width="1400" height="295"></figure>
       <p>右上の「🖨 印刷」を押すと、印刷プレビューが開きます。「⬇ Excelに出力」では、いま表示している一覧をそのままExcelに保存します。</p>
       <figure><img src="img/step4-print.webp" alt="印刷プレビュー" loading="lazy" width="1400" height="1027"></figure>
       <ol class="hn-list">
         <li><b class="hn">1</b><b>縦／横</b>　用紙の向き</li>
         <li><b class="hn">2</b><b>時間帯ごと／1枚にまとめる</b>　朝・昼・晩で1枚ずつ印刷するか、1枚にまとめるか（「全部」を表示しているときに選べます）</li>
-        <li><b class="hn">3</b><b>印刷する</b>　A4 1枚に収まるように、文字の大きさを自動で合わせます</li>
+        <li><b class="hn">3</b><b>印刷する</b>　A4 1枚に収まるように、文字の大きさを自動で合わせます。チェック欄は ☑／☐ で出るので、紙に手で書き足すこともできます</li>
       </ol>
       <div class="tip">💡 色が出ないときは、印刷画面の「詳細設定」で「背景のグラフィック」をオンに。余白と倍率は「既定」「100%」のままにしてください。</div>
     </section>
@@ -617,18 +632,26 @@ function setCuts(){
   renderMis();
 }
 
-// ── 「聞いた」のチェック：ページを開いている間だけ覚える（ブラウザにも保存しない） ──
-const _asked=new Set();
+// ── チェック（聞いた・入力・取り置き）：ページを開いている間だけ覚える（ブラウザにも保存しない） ──
+const CHECKS=[
+  {k:'ask',label:'聞いた',sub:'次講座',tip:'次の講座を聞いた'},
+  {k:'rec',label:'入力',sub:'カルテ',tip:'電子カルテに記録した'},
+  {k:'hold',label:'取り置き',sub:'テキスト',tip:'テキストを取り置きした'}
+];
+const _chk={};CHECKS.forEach(c=>_chk[c.k]=new Set());
 // 昔の版がブラウザに残したチェックがあれば消しておく
 try{Object.keys(localStorage).filter(x=>x.startsWith('jkzm_asked_')||x.startsWith('jkz_asked_')).forEach(x=>localStorage.removeItem(x))}catch(e){}
 function misAskKey(r){return (r.id?idKey(r.id):'')+'|'+normName(r.name)}
-function misAskGet(){return _asked}
-function misAskSet(r,on){const k=misAskKey(r);on?_asked.add(k):_asked.delete(k)}
+function chkHas(k,r){return _chk[k].has(misAskKey(r))}
+function chkSet(k,r,on){const key=misAskKey(r);on?_chk[k].add(key):_chk[k].delete(key)}
+function chkAll(r){return CHECKS.every(c=>chkHas(c.k,r))}
+function chkAny(){return CHECKS.some(c=>_chk[c.k].size)}
 let _misShown=[];
-function toggleAsk(i,cb){const r=_misShown[i];if(!r)return;misAskSet(r,cb.checked);renderMis()}
-function toggleAskRow(i,ev){if(ev.target.closest('input'))return;const r=_misShown[i];if(!r)return;misAskSet(r,!_asked.has(misAskKey(r)));renderMis()}
+function toggleChk(i,k,cb){const r=_misShown[i];if(!r)return;chkSet(k,r,cb.checked);renderMis()}
+// マスのどこを押してもチェックが切り替わる
+function cellChk(ev,i,k){if(ev.target.closest('input'))return;const r=_misShown[i];if(!r)return;chkSet(k,r,!chkHas(k,r));renderMis()}
 // ページを閉じる前に、チェックが消えることを確認する
-window.addEventListener('beforeunload',e=>{if(misRows&&_asked.size){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(misRows&&chkAny()){e.preventDefault();e.returnValue=''}});
 function setMisMode(v){misMode=v;misSlot='all';renderMis()}
 function setMisSlot(v){misSlot=v;renderMis()}
 
@@ -655,24 +678,22 @@ function renderMis(){
     if(misSlot!=='all')rows=all.filter(r=>inSlot(r.rv,misSlot));
     else{const ex=[];rowSlot=[];[0,1,2,3].forEach(k=>all.forEach(r=>{if(inSlot(r.rv,k)){ex.push(r);rowSlot.push(k)}}));rows=ex}
   }
-  const asked=misAskGet();
-  const nAsk=all.filter(r=>asked.has(misAskKey(r))).length;
   const stat=(k,v)=>'<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';
   document.getElementById('stats').innerHTML=
     stat(mode==='resv'?E(dateLabel())+' に来る未設定者':'次講座未設定者（全員）',all.length+'<small> 名</small>')+
     (mode==='resv'?[0,1,2].map(i=>stat(SLOT_NAMES[i],all.filter(r=>inSlot(r.rv,i)).length+'<small> 名</small>')).join(''):'')+
-    '<div class="stat" style="flex:1;min-width:180px"><div class="k">聞いた</div><div class="v">'+nAsk+'<small> / '+all.length+' 名</small></div><div class="prog"><i style="width:'+(all.length?Math.round(nAsk/all.length*100):0)+'%"></i></div></div>';
+    '<div class="stat chkstat" style="flex:1;min-width:230px">'+CHECKS.map(c=>{const n=all.filter(r=>chkHas(c.k,r)).length;return '<div class="cs-row"><span class="cs-l">'+c.label+'</span><div class="prog"><i style="width:'+(all.length?Math.round(n/all.length*100):0)+'%"></i></div><span class="cs-n">'+n+'<small> / '+all.length+'</small></span></div>'}).join('')+'</div>';
   document.getElementById('misNote').innerHTML=mode==='resv'?'':(resvRowsAll?'次講座未設定者一覧の全員を表示しています':'予約一覧も読み込むと、その日に来る人だけに絞って、朝・昼・晩に分けられます');
   if(!rows.length){el.innerHTML='<div class="empty"><b>'+(mode==='resv'?'該当する人はいません':'該当する人がいません')+'</b>'+(mode==='resv'?'予約一覧に載っている人の中に、次講座未設定の人はいません':'')+'</div>';return}
   _misShown=rows;
   const SLOT_COL=['var(--m0)','var(--m1)','var(--m2)','var(--m3)'];
-  const head='<tr><th style="text-align:center;width:64px">聞いた</th>'+(mode==='resv'?'<th style="width:170px">予約</th>':'')+'<th style="width:80px">ID</th><th style="width:190px">名前</th><th>受講中講座（教室システム）</th></tr>';
+  const head='<tr>'+CHECKS.map(c=>'<th class="ck" title="'+c.tip+'">'+c.label+'<small>'+c.sub+'</small></th>').join('')+(mode==='resv'?'<th style="width:170px">予約</th>':'')+'<th style="width:80px">ID</th><th style="width:190px">名前</th><th>受講中講座（教室システム）</th></tr>';
   const rowH=(r,ri)=>{
     const st=r.status&&r.status!=='通常'?'<span class="stop-b">'+E(r.status)+'</span>':'';
-    const ak=asked.has(misAskKey(r));
+    const ak=chkAll(r);
     const multi=r.rv&&slotsOf(r.rv).length>1?'<span class="span-b">'+slotsOf(r.rv).map(k=>SLOT_NAMES[k]).join('・')+'</span>':'';
     const tm=mode==='resv'?'<td class="mono">'+E(r.rv&&r.rv.start?r.rv.start+(r.rv.end?'〜'+r.rv.end:''):'')+(r.rv&&r.rv.more&&r.rv.more.length?'<br>＋'+E(r.rv.more.join('・')):'')+multi+'</td>':'';
-    return '<tr class="mis-row'+(ak?' asked':'')+'" onclick="toggleAskRow('+ri+',event)" title="行を押しても「聞いた」を切り替えられます"><td class="c"><input type="checkbox" class="ask-cb"'+(ak?' checked':'')+' onchange="toggleAsk('+ri+',this)"></td>'+tm+'<td class="mono">'+E(r.id)+'</td><td class="nm">'+E(r.name)+st+'</td>'+
+    return '<tr class="mis-row'+(ak?' asked':'')+'">'+CHECKS.map(c=>{const on=chkHas(c.k,r);return '<td class="c ck-'+c.k+(on?' on':'')+'" onclick="cellChk(event,'+ri+',\''+c.k+'\')" title="'+c.tip+'"><input type="checkbox" class="ask-cb"'+(on?' checked':'')+' onchange="toggleChk('+ri+',\''+c.k+'\',this)"></td>'}).join('')+tm+'<td class="mono">'+E(r.id)+'</td><td class="nm">'+E(r.name)+st+'</td>'+
       '<td class="crs">'+(r.course?E(r.course):'<span style="color:var(--tt)">—</span>')+'</td></tr>';
   };
   if(!rowSlot){
@@ -682,8 +703,8 @@ function renderMis(){
   }
   let html='';
   [0,1,2,3].forEach(k=>{const idx=rows.map((r,i)=>rowSlot[i]===k?i:-1).filter(i=>i>=0);if(!idx.length)return;
-    const done=idx.filter(i=>asked.has(misAskKey(rows[i]))).length;
-    html+='<div class="grp"><div class="grp-hd"><span class="dot" style="background:'+SLOT_COL[k]+'"></span>'+E(slotTitle(k))+'<span class="cnt">聞いた '+done+' / '+idx.length+'名</span></div><table class="lst"><thead>'+head+'</thead><tbody>'+idx.map(i=>rowH(rows[i],i)).join('')+'</tbody></table></div>'});
+    const done=CHECKS.map(c=>c.label+' '+idx.filter(i=>chkHas(c.k,rows[i])).length).join('・');
+    html+='<div class="grp"><div class="grp-hd"><span class="dot" style="background:'+SLOT_COL[k]+'"></span>'+E(slotTitle(k))+'<span class="cnt">'+done+'　/ '+idx.length+'名</span></div><table class="lst"><thead>'+head+'</thead><tbody>'+idx.map(i=>rowH(rows[i],i)).join('')+'</tbody></table></div>'});
   el.innerHTML=html;
 }
 
@@ -699,13 +720,13 @@ function groupRowsHtml(rows,rowHtml,cols){
   return out;
 }
 function misPrintPage(slot,rows){
-  const mode=misCurMode(),askSet=misAskGet();
+  const mode=misCurMode();
   const title='次講座未設定　'+E(mode==='resv'?dateLabel():'')+'　'+E(slot==='all'?'全員':slot==='one'?'全時間帯':slotTitle(slot))+'　'+rows.length+'名';
-  const rowHtml=r=>'<tr><td class="pc" style="font-size:1.3em">'+(askSet.has(misAskKey(r))?'☑':'☐')+'</td>'+(mode==='resv'?'<td class="pt">'+E(resvTimeTxt(r.rv).replace(/（[^）]*）/,''))+'</td>':'')+'<td class="pn">'+E(r.id)+'</td><td class="pn"><b>'+E(r.name)+'</b>'+(r.status&&r.status!=='通常'?' ['+E(r.status)+']':'')+'</td><td class="pf">'+E(r.course||'')+'</td></tr>';
-  const body=slot==='one'?groupRowsHtml(rows,rowHtml,mode==='resv'?5:4):rows.map(rowHtml).join('');
+  const rowHtml=r=>'<tr>'+CHECKS.map(c=>'<td class="pc" style="font-size:1.3em">'+(chkHas(c.k,r)?'☑':'☐')+'</td>').join('')+(mode==='resv'?'<td class="pt">'+E(resvTimeTxt(r.rv).replace(/（[^）]*）/,''))+'</td>':'')+'<td class="pn">'+E(r.id)+'</td><td class="pn"><b>'+E(r.name)+'</b>'+(r.status&&r.status!=='通常'?' ['+E(r.status)+']':'')+'</td><td class="pf">'+E(r.course||'')+'</td></tr>';
+  const body=slot==='one'?groupRowsHtml(rows,rowHtml,(mode==='resv'?5:4)+CHECKS.length-1):rows.map(rowHtml).join('');
   return '<div class="ppage"><div class="pp-body"><div class="pp-title">'+title+'</div><div class="pp-cond">'+E('教室システムの次講座未設定者一覧（'+misFileName+'）'+(mode==='resv'?'のうち、予約一覧に載っている人':''))+'</div>'+
-    '<table class="pp-tb"><thead><tr><th>聞いた</th>'+(mode==='resv'?'<th>予約</th>':'')+'<th>ID</th><th>名前</th><th>受講中講座（教室システム）</th></tr></thead><tbody>'+
-    (body||'<tr><td colspan="5" style="text-align:center;padding:12px">該当なし</td></tr>')+'</tbody></table></div></div>';
+    '<table class="pp-tb"><thead><tr>'+CHECKS.map(c=>'<th>'+c.label+'</th>').join('')+(mode==='resv'?'<th>予約</th>':'')+'<th>ID</th><th>名前</th><th>受講中講座（教室システム）</th></tr></thead><tbody>'+
+    (body||'<tr><td colspan="8" style="text-align:center;padding:12px">該当なし</td></tr>')+'</tbody></table></div></div>';
 }
 function openMisPrint(){
   const all=misList();const mode=misCurMode();
@@ -763,12 +784,12 @@ async function saveXlsx(wb,fname){
 }
 function exportMis(){
   const rows=misList();if(!rows.length){toast('出力するデータがありません');return}
-  const mode=misCurMode(),asked=misAskGet();
+  const mode=misCurMode();
   const aoa=[['次講座未設定（'+(mode==='resv'?dateLabel()+'の予約者':'全員')+'・'+misFileName+'）'],[],
-    ['聞いた','予約','時間帯','受講生番号','氏名','ステータス','次回来校予定日','受講中講座（教室システム）'],
-    ...rows.map(r=>[asked.has(misAskKey(r))?'○':'',resvTimeTxt(r.rv),r.rv?slotsOf(r.rv).map(k=>k<3?SLOT_NAMES[k]:'不明').join('・'):'',r.id,r.name,r.status,r.next,r.course])];
-  const ws=XLSX.utils.aoa_to_sheet(aoa);styleHeaderRow(ws,2,8);ws['A1'].s={font:{bold:true,sz:14}};
-  ws['!cols']=[{wch:7},{wch:18},{wch:8},{wch:10},{wch:16},{wch:8},{wch:12},{wch:36}];
+    [...CHECKS.map(c=>c.label),'予約','時間帯','受講生番号','氏名','ステータス','次回来校予定日','受講中講座（教室システム）'],
+    ...rows.map(r=>[...CHECKS.map(c=>chkHas(c.k,r)?'○':''),resvTimeTxt(r.rv),r.rv?slotsOf(r.rv).map(k=>k<3?SLOT_NAMES[k]:'不明').join('・'):'',r.id,r.name,r.status,r.next,r.course])];
+  const ws=XLSX.utils.aoa_to_sheet(aoa);styleHeaderRow(ws,2,7+CHECKS.length);ws['A1'].s={font:{bold:true,sz:14}};
+  ws['!cols']=[...CHECKS.map(()=>({wch:8})),{wch:18},{wch:8},{wch:10},{wch:16},{wch:8},{wch:12},{wch:36}];
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'次講座未設定');
   saveXlsx(wb,'次講座未設定_'+(resvDateVal||todayStr())+'.xlsx');
 }
